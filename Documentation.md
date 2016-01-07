@@ -1,3 +1,3 @@
 > [Wiki](Home) ▸ **Documentation**
 
-* <Application Structure> - describes the high level components
+* [[Application Structure]] - describes the high level components
