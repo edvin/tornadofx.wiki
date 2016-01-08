@@ -1,14 +1,16 @@
 > [Wiki](Home) ▸ [[Documentation]] ▸ **Components**
 
-## UI Component overview
+# UI Component overview
 
 The visual parts of a Tornado FX application is comprised of UI Components called `View` and `Fragment`. They behave exactly the same with one crucial difference: `View` is a singleton, so there will be only one instance of any given `View` in your application, while `Fragment` behaves like a prototype object, meaning that a new instance will be created every time you look one up.
 
 _Note: For all other purposes they are the same, so for brevity we will simply refer to UI Components as ***views*** from now on._
 
-### View
+## View
 
-A `View` will contain your view controller logic, as well as the actual hierarchy of Java FX nodes that comprises the user interface.
+A `View` will contain your view controller logic, as well as the actual hierarchy of Java FX nodes that comprises the user interface. You can choose to build your UI with *Kotlin* or use *FXML*.
+
+### UI built with Kotlin
 
 ```kotlin
 class HelloWorld : View() {
@@ -16,6 +18,10 @@ class HelloWorld : View() {
 }
 ```
 > A Simple View with an `HBox` root node
+
+When you build your UI with Kotlin, you simply add your code in the `init` block of the class. Kotlin views can also utilize the type safe builders that comes with Tornado FX.
+
+### UI built with FXML
 
 Instead of building your UI in Kotlin directly, you can also pull in the root node from an *FXML* file with the same name as the view. When loading the root node from *FXML* you can also optionally implement the `Initializable` interface to do some post processing of the node hierarchy.
 
@@ -42,11 +48,9 @@ class HelloWorld : View() : Initializable {
 ```
 > *HelloWorld.fxml*
 
-_Caveat: You cannot access the root node inside the `initialize` function, as the actual node is not returned from the *FXMLLoader* at that point. If you need to access the actual root node, either inject it by placing an `fx:id` attribute on it, or simply wrap the access code in a `Platform.runLater { // access root here }` block.
+_Caveat: You cannot access the root node inside the `initialize` function, as the actual node is not returned from the *FXMLLoader* at that point. If you need to access the actual root node, either inject it by placing an `fx:id` attribute on it, or simply wrap the access code in a `Platform.runLater { // access root here }` block._
 
-When you build your UI with Kotlin, you simply add your code in the `init` block of the class. Kotlin views can also utilize the type safe builders that comes with Tornado FX.
-
-### Controller
+## Controller
 
 Business logic is contained in a `Controller`. All controllers are singletons, and can be injected into both other controllers and views. 
 
@@ -54,6 +58,6 @@ _Note: From now on, **components** referst to any "`Controller`, `View` or `Frag
 
 Controllers might perform long running tasks, and should not run on the Java FX UI thread. Calling code on the right thread can be tedius and error prone, but Tornado FX does all the heavy lifting, leaving you to focus on your business and view logic.
 
-### When to use View and when to use Fragment
+## When to use View and when to use Fragment
 
 When a user interface will only used in one place at a time, a View is the better choice. For popups or other short lived objects, you might consider `Fragments` instead. A complex view might contain both other `Views and Fragments`.
