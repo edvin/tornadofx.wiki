@@ -42,6 +42,10 @@ class HelloWorld : View() : Initializable {
 ```
 > *HelloWorld.fxml*
 
+_Caveat: You cannot access the root node inside the `initialize` function, as the actual node is not returned from the *FXMLLoader* at that point. If you need to access the actual root node, either inject it by placing an `fx:id` attribute on it, or simply wrap the access code in a `Platform.runLater { // access root here }` block.
+
+When you build your UI with Kotlin, you simply add your code in the `init` block of the class. Kotlin views can also utilize the type safe builders that comes with Tornado FX.
+
 ### Controller
 
 Business logic is contained in a `Controller`. All controllers are singletons, and can be injected into both other controllers and views. 
