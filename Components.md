@@ -1,3 +1,55 @@
 > [Wiki](Home) ▸ [[Documentation]] ▸ **Components**
 
-View, Fragment, Controller
+## UI Component overview
+
+The visual parts of a Tornado FX application is comprised of UI Components called `View` and `Fragment`. They behave exactly the same with one crucial difference: `View` is a singleton, so there will be only one instance of any given `View` in your application, while `Fragment` behaves like a prototype object, meaning that a new instance will be created every time you look one up.
+
+_Note: For all other purposes they are the same, so for brevity we will simply refer to UI Components as ***views*** from now on._
+
+### View
+
+A `View` will contain your view controller logic, as well as the actual hierarchy of Java FX nodes that comprises the user interface.
+
+```kotlin
+class HelloWorld : View() {
+    override val root = HBox(Label("Hello world")) 
+}
+```
+> A Simple View with an `HBox` root node
+
+Instead of building your UI in Kotlin directly, you can also pull in the root node from an *FXML* file with the same name as the view. When loading the root node from *FXML* you can also optionally implement the `Initializable` interface to do some post processing of the node hierarchy.
+
+```kotlin
+class HelloWorld : View() : Initializable {
+    override val root: HBox by fxml()
+
+    @FXML lateinit var myLabel: Label
+
+    fun initialize(location: URL, resources: ResourceBundle) {
+        myLabel.text = "Hello world"
+    }
+
+}
+```
+> The view is loaded from *FXML* and the Label node is injected using the standard *@FXML* annotation.
+
+```xml
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<HBox prefHeight="200" xmlns:fx="http://javafx.com/fxml/1">
+    <Label fx:id="myLabel" />
+</HBox>
+```
+> *HelloWorld.fxml*
+
+### Controller
+
+Business logic is contained in a `Controller`. All controllers are singletons, and can be injected into both other controllers and views. 
+
+_Note: From now on, **components** referst to any "`Controller`, `View` or `Fragment`"_
+
+Controllers might perform long running tasks, and should not run on the Java FX UI thread. Calling code on the right thread can be tedius and error prone, but Tornado FX does all the heavy lifting, leaving you to focus on your business and view logic.
+
+### When to use View and when to use Fragment
+
+When a user interface will only used in one place at a time, a View is the better choice. For popups or other short lived objects, you might consider `Fragments` instead. A complex view might contain both other `Views and Fragments`.
