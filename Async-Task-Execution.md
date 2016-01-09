@@ -16,4 +16,6 @@ The `background` function simply wraps your code in a JavaFX [Task](https://docs
 
 If an error occurs in the background operation, the default [[Error Handler]] is called.
 
+You can ofcourse just catch and handle any error directly in the background operation, or install a different error handler by calling the `Task#setOnFailed` function. Infact, you can augment your Task in all the usual ways the Task interface allows for.
+
 Next: [[Extension Functions]]
