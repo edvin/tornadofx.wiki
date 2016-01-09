@@ -73,7 +73,7 @@ _Caveat: You cannot access the root node inside the `initialize` function, as th
 
 Business logic is contained in a `Controller`. All controllers are singletons, and can be injected into both other controllers and views. 
 
-_Note: From now on, **components** referst to any "`Controller`, `View` or `Fragment`"_
+_Note: From now on, **components** refers to any "`Controller`, `View` or `Fragment`". They all extend the `Component` base class_
 
 Controllers might perform long running tasks, and should not run on the Java FX UI thread. Calling code on the right thread can be tedius and error prone, but Tornado FX does all the heavy lifting, leaving you to focus on your business and view logic.
 
