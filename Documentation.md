@@ -9,3 +9,4 @@
 * [[Extension Functions]] - Extension functions that keep your code lean and readable
 * [[JsonModel]] - Convert your domain models to and from JSON
 * [[REST Client]] - Communicate with an HTTP Endpoint
+* [[Error Handler]] - Error reporting UI
