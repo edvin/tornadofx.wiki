@@ -1,0 +1,23 @@
+# JsonModel
+
+The [[REST Client]] that comes with Tornado FX can convert data to and from the data types defined in `javax.json`. To facilitate converison between these JSON objects and your model objects, you can choose to implement the interface JsonModel and one or more of the functions `updateModel` and `toJSON`.
+
+`updateModel` is called to convert a JSON object to your domain model. It receives a JSON object from which you can update the properties of your model object. 
+
+`toJSON` is called to convert your model object to a JSON payload. It receives a `JsonBuilder` where you can set the values of the model object.
+
+```kotlin
+class Customer : JsonModel {
+    val id = SimpleIntegerProperty()
+    val name = SimpleStringProperty()
+
+    fun updateModel(json: JsonObject) = json.apply {
+        id.value = int("id")
+        name.value = string("name")
+    }
+
+    fun toJSON(json: JsonObjectBuilder) = json
+        .add("id", id.value)
+        .add("name", name.value)        
+}
+```
