@@ -8,7 +8,7 @@ _Note: For all other purposes they are the same, so for brevity we will simply r
 
 ## View
 
-A `View` will contain your view controller logic, as well as the actual hierarchy of Java FX nodes that comprises the user interface. You can choose to build your UI with *Kotlin* or use *FXML*.
+A `View` will contain your view controller logic, as well as the actual hierarchy of Java FX nodes that comprises the user interface. You can choose to build your UI with *Kotlin* or *FXML*.
 
 ### UI built with Kotlin
 
@@ -38,11 +38,11 @@ with(root) {
     }
 }
 ```
-> Additional nodes added using the type safe builder pattern
+> Additional nodes added using the [Type Safe Builders](type safe builder) pattern
 
 ### UI built with FXML
 
-Instead of building your UI in Kotlin directly, you can also pull in the root node from an *FXML* file with the same name as the view. When loading the root node from *FXML* you can also optionally implement the `Initializable` interface to do some post processing of the node hierarchy.
+Instead of building your UI in Kotlin directly, you can also pull in the root node from an *FXML* file with the same name as the view. When loading from *FXML* you can also optionally implement the `Initializable` interface to do some post processing of the node hierarchy.
 
 ```kotlin
 class HelloWorld : View() : Initializable {
@@ -92,7 +92,7 @@ class MasterView : View() {
 ```
 > A Master view with two embedded views. The DetailView has access to the MasterView via the master property.
 
-It is important to note that the `master` property of DetailView is not a framework feature - it is simply a property you might add to enable communication between views. You might as well use an event bus if you don't like the hard coupling between views, but some times weak coupling is a novel idea that just makes you write more/abstract code.
+It is important to note that the `master` property of DetailView is not a framework feature - it is simply a property you might add to enable communication between views. You can alternatively communicate with events if you don't like the hard coupling between views.
 
 When you add a view as a child node of another `Pane`, you can use this shorthand syntax to extract the root node:
 
@@ -133,7 +133,7 @@ class CustomerController : Controller() {
 ```
 > Controller that can load a JSON list of customers and convert them to a `Customer` model object
 
-To access this controller from a view, you can inject it and access it's api. However, the `listCustomers` function might take a long time to perform, and should not run on the JavaFX UI Thread. You need to run the call itself in a background thread, and update the UI on the JavaFX UI Thread when the call completes. This can easily be achived with the `background` helper:
+To access this controller from a view, you simply inject it. The `listCustomers` function might take a long time to perform, and should not run on the JavaFX UI Thread. You need to run the call itself in a background thread, and update the UI on the JavaFX UI Thread when the call completes. This can easily be achived with the `background` helper function:
 
 ```kotlin
 background {
@@ -142,3 +142,5 @@ background {
     customerTable.items = it
 }
 ```
+
+The `background` function simply wraps your code in a JavaFX [Task](https://docs.oracle.com/javase/8/javafx/api/javafx/concurrent/Task.html) and executes it. `ui` is an extension function defined on `Task` that will make sure the supplied code will run on the UI thread once the task completes. The parameter supplied to `ui` is the Task result. See [[Async Task Execution]] for more information.
