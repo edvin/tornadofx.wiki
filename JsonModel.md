@@ -22,4 +22,6 @@ class Customer : JsonModel {
 }
 ```
 
+When you implement `JsonModel` you also get the `copy` function for free, which basically creates a copy of your model object.
+
 Tornado FX also comes with special support functions for reading and writing JSON properties. Please see the bottom of [Json.kt](https://github.com/edvin/tornadofx/blob/master/src/main/kotlin/tornadofx/Json.kt) for an exhaustive list.
