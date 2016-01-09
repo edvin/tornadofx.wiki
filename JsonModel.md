@@ -1,3 +1,5 @@
+> [Wiki](Home) ▸ [[Documentation]] ▸ **JsonModel**
+
 # JsonModel
 
 The [[REST Client]] that comes with Tornado FX can convert data to and from the data types defined in `javax.json`. To facilitate converison between these JSON objects and your model objects, you can choose to implement the interface JsonModel and one or both of the functions `updateModel` and `toJSON`.
