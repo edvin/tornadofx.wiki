@@ -1,6 +1,6 @@
 # JsonModel
 
-The [[REST Client]] that comes with Tornado FX can convert data to and from the data types defined in `javax.json`. To facilitate converison between these JSON objects and your model objects, you can choose to implement the interface JsonModel and one or more of the functions `updateModel` and `toJSON`.
+The [[REST Client]] that comes with Tornado FX can convert data to and from the data types defined in `javax.json`. To facilitate converison between these JSON objects and your model objects, you can choose to implement the interface JsonModel and one or both of the functions `updateModel` and `toJSON`.
 
 `updateModel` is called to convert a JSON object to your domain model. It receives a JSON object from which you can update the properties of your model object. 
 
@@ -21,3 +21,5 @@ class Customer : JsonModel {
         .add("name", name.value)        
 }
 ```
+
+Tornado FX also comes with special support functions for reading and writing JSON properties. Please see the bottom of [Json.kt](https://github.com/edvin/tornadofx/blob/master/src/main/kotlin/tornadofx/Json.kt]) for an exhaustive list.
