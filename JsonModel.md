@@ -22,4 +22,4 @@ class Customer : JsonModel {
 }
 ```
 
-Tornado FX also comes with special support functions for reading and writing JSON properties. Please see the bottom of [Json.kt](https://github.com/edvin/tornadofx/blob/master/src/main/kotlin/tornadofx/Json.kt]) for an exhaustive list.
+Tornado FX also comes with special support functions for reading and writing JSON properties. Please see the bottom of [Json.kt](https://github.com/edvin/tornadofx/blob/master/src/main/kotlin/tornadofx/Json.kt) for an exhaustive list.
