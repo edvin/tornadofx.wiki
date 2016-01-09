@@ -56,7 +56,7 @@ class HelloWorld : View() : Initializable {
 
 }
 ```
-> The view is loaded from *FXML* and the Label node is injected using the standard *@FXML* annotation.
+> The view is loaded from *FXML* and the Label is injected with the *@FXML* annotation.
 
 ```xml
 <?import javafx.scene.control.Label?>
