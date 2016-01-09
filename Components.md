@@ -71,7 +71,7 @@ _Caveat: You cannot access the root node inside the `initialize` function, as th
 
 ## Embedding views
 
-A View can also contain other views. You do this by added the root node of a subview somewhere in the node hierarchy of the master view. The views themselves are not automatically linked, but you easily add a reference property to them if you need to. When you embed views, you can either look them up via the `find` method, or inject them in the parent view.
+A View can also contain other views. You do this by adding the root node of a subview somewhere in the node hierarchy of the master view. The views themselves are not automatically linked, but you easily add a reference property to them if you need to. When you embed views, you can either look them up via the `find` method, or inject them in the parent view.
 
 ```kotlin
 class MasterView : View() {
@@ -94,9 +94,22 @@ class MasterView : View() {
 
 It is important to note that the `master` property of DetailView is not a framework feature - it is simply a property you might add to enable communication between views. You might as well use an event bus if you don't like the hard coupling between views, but some times weak coupling is a novel idea that just makes you write more/abstract code.
 
+When you add a view as a child node of another `Pane`, you can use this shorthand syntax to extract the root node:
+
+```kotlin
+override val root = HBox()
+val subview: MySubView by inject()
+init {
+    root += subview
+}
+```
+> A subview added using the shorthand syntax to avoid refering to the actual root node inside the view
+
+Note that the `+=` syntax can be used to add both views and arbitrary nodes to any `Pane` that can contain child nodes. It is actually just an extension function that basically just does `pane.children.add(node)` for you.
+
 ## When to use View and when to use Fragment
 
-When a user interface will only be used in one place at a time, a View is the better choice. For popups or other short lived objects, you might consider `Fragments` instead. A complex view might contain both other `Views and Fragments`.
+When a user interface will only be used in one place at a time, a View is the better choice. For popups or other short lived objects, you might consider `Fragments` instead. A complex view might contain both other `Views and Fragments`. The `Fragment` class also has a convenient `openModal` and a corresponding `closeModal` function that will open the fragment in a modal window. The `openModal` function takes optional parameters to configure `stageStyle` and `modality` plus other options.
 
 # Controllers
 
@@ -105,3 +118,27 @@ Business logic is contained in a `Controller`. All controllers are singletons, a
 _Note: From now on, **components** refers to any "`Controller`, `View` or `Fragment`". They all extend the `Component` base class_
 
 Controllers might perform long running tasks, and should not run on the Java FX UI thread. Calling code on the right thread can be tedius and error prone, but Tornado FX does all the heavy lifting, leaving you to focus on your business and view logic.
+
+The examples below will use the included `Rest` controller. Please see the [Rest Client](Rest Client Documentation) for further details.
+
+The framework adds no restrictions or assumptions as to how you use your controllers. They are simply singleton objects that you can access from other controllers and views. However, some patterns have proven extremely useful, so we'll present them here.
+
+```kotlin
+class CustomerController : Controller() {
+    val api : Rest by inject()
+
+    fun listCustomers(): ObservableList<Customer> = 
+        api.get("customers").list().toModel() 
+}
+```
+> Controller that can load a JSON list of customers and convert them to a `Customer` model object
+
+To access this controller from a view, you can inject it and access it's api. However, the `listCustomers` function might take a long time to perform, and should not run on the JavaFX UI Thread. You need to run the call itself in a background thread, and update the UI on the JavaFX UI Thread when the call completes. This can easily be achived with the `background` helper:
+
+```kotlin
+background {
+    customerController.listCustomers()
+} ui {
+    customerTable.items = it
+}
+```
