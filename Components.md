@@ -15,11 +15,15 @@ A `View` will contain your view controller logic, as well as the actual hierarch
 ```kotlin
 class HelloWorld : View() {
     override val root = HBox(Label("Hello world")) 
+
+    init {
+        root += Label("Another label")
+    }
 }
 ```
-> A Simple View with an `HBox` root node
+> A Simple View with an `HBox` root node and additional nodes added in the `init` block
 
-When you build your UI with Kotlin, you simply add your code in the `init` block of the class. Kotlin views can also utilize the type safe builders that comes with Tornado FX.
+Kotlin views can also utilize the type safe builders that comes with Tornado FX.
 
 ### UI built with FXML
 
