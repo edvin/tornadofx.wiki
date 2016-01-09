@@ -133,7 +133,7 @@ class CustomerController : Controller() {
 ```
 > Controller that can load a JSON list of customers and convert them to a `Customer` model object
 
-To access this controller from a view, you simply inject it. The `listCustomers` function might take a long time to perform, and should not run on the JavaFX UI Thread. You need to run the call itself in a background thread, and update the UI on the JavaFX UI Thread when the call completes. This can easily be achived with the `background` helper function:
+To access this controller from a view, you can inject it or look it up with the `find` function. The `listCustomers` function might take a long time to perform, and should not run on the JavaFX UI Thread. You need to run the call itself in a background thread, and update the UI on the JavaFX UI Thread when the call completes. This can easily be achived with the `background` helper function:
 
 ```kotlin
 background {
