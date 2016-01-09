@@ -23,7 +23,22 @@ class HelloWorld : View() {
 ```
 > A Simple View with an `HBox` root node and additional nodes added in the `init` block
 
-Kotlin views can also utilize the type safe builders that comes with Tornado FX.
+Kotlin views can also utilize the [type safe builders](Type Safe Builders) that comes with Tornado FX.
+
+```kotlin
+with(root) {
+    hbox {
+        label("Hello world") {
+            addClass("heading")
+        }
+
+        textfield {
+            promptText = "Enter your name"
+        }
+    }
+}
+```
+> Additional nodes added using the type safe builder pattern
 
 ### UI built with FXML
 
