@@ -67,3 +67,5 @@ with (config) {
     save()
 }
 ```
+
+Next: [[Type Safe Builders]]
