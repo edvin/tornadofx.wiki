@@ -28,8 +28,8 @@ Kotlin views can also utilize the [type safe builders](Type Safe Builders) that 
 ```kotlin
 with(root) {
     hbox {
-        label("Hello world") {
-            addClass("heading")
+        label("Name") {
+            addClass("fieldLabel")
         }
 
         textfield {
