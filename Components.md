@@ -144,3 +144,5 @@ background {
 ```
 
 The `background` function simply wraps your code in a JavaFX [Task](https://docs.oracle.com/javase/8/javafx/api/javafx/concurrent/Task.html) and executes it. `ui` is an extension function defined on `Task` that will make sure the supplied code will run on the UI thread once the task completes. The parameter supplied to `ui` is the Task result. See [[Async Task Execution]] for more information.
+
+Next: [[Dependency Injection]]
