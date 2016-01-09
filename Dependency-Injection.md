@@ -19,3 +19,5 @@ val myController: MyController by inject()
 ## Injection of `Fragment`
 
 Fragments are not singletons, so every time you use the `find` function, a new instance will be created for you. If you inject a `Fragment`, you will get a new instance every time you access the value. This might be convenient, but it could also be confusing. For that reason, you might want to use `find` when accessing fragments.
+
+Next: [[Config]]
