@@ -71,27 +71,28 @@ _Caveat: You cannot access the root node inside the `initialize` function, as th
 
 ## Embedding views
 
-A View can also contain other views. What actually happens when you add a view to your hierarchy, is that the root node of the view you add will be added to the parent node you assign it to. The view itself is not linked in any way to the subview, but you can add a reference to the subview if you need to communicate between them. When you embed views, you can either look them up via the `find` method, or inject them in the parent view.
+A View can also contain other views. You do this by added the root node of a subview somewhere in the node hierarchy of the master view. The views themselves are not automatically linked, but you easily add a reference property to them if you need to. When you embed views, you can either look them up via the `find` method, or inject them in the parent view.
 
 ```kotlin
 class MasterView : View() {
    override val root = BorderPane()
-   val header: HeaderView by inject()
    val detail: DetailView by inject()
 
    init {
       // Enable communication between the views
       detail.master = this
 
-      // Assign the subview root nodes to the BorderPane
-      root.top = header.root
+      // Assign the DetailView root node to the center property of the BorderPane
       root.center = detail.root
+
+      // Find the HeaderView and assign it to the BorderPane top (alternative approach)
+      root.top = find(HeaderView::class)
    }
 }
 ```
 > A Master view with two embedded views. The DetailView has access to the MasterView via the master property.
 
-It is important to note that the `master` property of DetailView is not a framework feature - it is simply a property you might add to your view to enable communication between views. You might as well use an event bus if you don't like the hard coupling between views, but some times weak coupling is a novel idea that just makes you write more/abstract code.
+It is important to note that the `master` property of DetailView is not a framework feature - it is simply a property you might add to enable communication between views. You might as well use an event bus if you don't like the hard coupling between views, but some times weak coupling is a novel idea that just makes you write more/abstract code.
 
 ## When to use View and when to use Fragment
 
