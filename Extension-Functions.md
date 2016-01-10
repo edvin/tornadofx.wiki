@@ -76,4 +76,4 @@ val isInside = event.isInsideTableRow()
 val obs = list.observable()
 ```
 
-Next: [[Json Model]]
+Next: [[JsonModel]]
