@@ -54,7 +54,8 @@ fun updateCustomer(customer: Customer) = api.put("customers/${customer.id}", cus
 If the api endpoint returns the customer object to us after save, we would simply append a `toModel` call at the end of the function.
 
 ```kotlin
-fun updateCustomer(customer: Customer) = api.put("customers/${customer.id}", customer).toModel(Customer::class)
+fun updateCustomer(customer: Customer) = api.put("customers/${customer.id}", customer)
+    .toModel(Customer::class)
 ```
 
 ## Authentication
