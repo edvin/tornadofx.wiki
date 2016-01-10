@@ -67,7 +67,7 @@ fun getCustomer(id: Int): Customer {
     val response = api.get("some/action")
 
     if (response.ok()) 
-        return res.one().toModel() 
+        return response.one().toModel() 
     else if (response.statusCode == 404)
         throw CustomerNotFound()
     else
