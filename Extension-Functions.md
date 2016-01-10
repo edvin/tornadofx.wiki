@@ -75,7 +75,7 @@ val isInside = event.isInsideTableRow()
 ### Other
 
 ```kotlin
-// convert a List to an ObservableList
+// Convert a List to an ObservableList
 val obs = list.observable()
 ```
 
