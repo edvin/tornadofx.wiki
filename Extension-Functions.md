@@ -17,6 +17,9 @@ table.onUserDelete {
     deleteCustomer(it)
 }
 
+// Add column with valueProvider
+table.addColumn<Customer, String>("Name") { it.value.name }
+
 // Get selected item
 val selected = table.selectedItem
 ```
