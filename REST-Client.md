@@ -58,6 +58,8 @@ fun updateCustomer(customer: Customer) = api.put("customers/${customer.id}", cus
     .toModel(Customer::class)
 ```
 
+## Error handling
+
 ## Authentication
 
 ## Intercept failed calls
