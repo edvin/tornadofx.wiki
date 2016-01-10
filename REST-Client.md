@@ -43,7 +43,7 @@ fun loadCustomers() = api.get("customers").list().toModel(Customer::class)
 
 How you provide the type argument to the `toModel` function is a matter of taste, so choose the syntax you are most comfortable with.
 
-With the exception of `GET`, these functions take an optional parameter with either a `JSON` object or a `JsonModel` object that will form the payload of your request.
+With the exception of `GET`, these functions take an optional parameter with either a `JSON` object or a `JsonModel` object that will be the payload of your request, converted to a JSON string.
 
 The following example updates a customer object.
 
@@ -60,10 +60,53 @@ fun updateCustomer(customer: Customer) = api.put("customers/${customer.id}", cus
 
 ## Error handling
 
+If an I/O error occurs during the processing of the request, the default [[Error Handler]] will report the error to the user. You can ofcourse catch any errors yourself instead. To handle HTTP return codes, you might want to inspect the `HttpResponse` before you convert the result to JSON.
+
+```kotlin
+fun getCustomer(id: Int): Customer {
+    val response = api.get("some/action")
+
+    if (response.ok()) 
+        return res.one().toModel() 
+    else if (response.statusCode == 404)
+        throw CustomerNotFound()
+    else
+        throw HttpError("getCustomer returned ${response.statusCode} ${response.reason}")
+}
+```
+> Extract status code and reason from `HttpResponse`
+
+`response.ok()` is shorthand for `response.statusCode == 200`. You can also access any other property of the response in the normal way.
+
 ## Authentication
+
+Tornado FX makes it very easy to add basic authentication to your api requests:
+
+```kotlin
+api.setBasicAuth("username", "password")
+```
+
+You can also directly access the *HttpClient* by through `api.client`, or call `api.configure()' where you can supply a function that acts upon the supplied `HttpClientBuilder`. For advanced configuration, please see the Apache HttpClient documentation.
 
 ## Intercept failed calls
 
+You can for example show a login screen if an HTTP call fails with statusCode 401:
+
+```kotlin
+api.configure {
+    it.addInterceptorLast { response: HttpResponse, context: HttpContext ->
+        if (response.statusCode == 401)
+            showLoginScreen("Invalid credentials, please log in again.")
+    }
+}
+```
+
 ## Progress indicator
+
+Tornado FX comes with a HTTP Client ProgressIndicator View. This view can be embedded in your application and will show you information about ongoing REST calls. Simply embed the `RestProgressBar` into a *ToolBar* or any other parent container:
+
+```kotlin
+toolbar.add(RestProgressBar::class)
+```
 
 Next: [[Error Handler]]
