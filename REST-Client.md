@@ -10,7 +10,7 @@ _If you don't use the REST Client in your application, feel free to exclude the 
 
 If you mostly access the same api on every call, you can set a base uri so subsequent calls only need to include relative urls. You can configure the base url anywhere you like, but the `init` function of your `App` class is a good place to do it.
 
-``kotlin
+```kotlin
 class MyApp : App() {
     override val primaryView = MyView::class
 
@@ -25,8 +25,10 @@ Inject the `Rest` controller into your controllers in the [normal way](Dependenc
 
 ## Basic operations
 
-There are convenience functions to perform `GET`, `PUT`, `POST` and `DELETE` operations. These functions, with the exception of the `GET` function, 
+There are convenience functions to perform `GET`, `PUT`, `POST` and `DELETE` operations. These functions, with the exception of `GET`, takes an optional parameter with either a `JSON` object or a `JsonModel` object.
+
 ```kotlin
+
 ```
 
 ## Authentication
