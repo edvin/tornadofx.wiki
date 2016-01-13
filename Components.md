@@ -45,7 +45,7 @@ with(root) {
 Instead of building your UI in Kotlin directly, you can also pull in the root node from an *FXML* file with the same name as the view. You can access the root node created from *FXML* directly in `init`.
 
 ```kotlin
-class HelloWorld : View() : Initializable {
+class HelloWorld : View() {
     override val root: HBox by fxml()
 
     @FXML lateinit var myLabel: Label
