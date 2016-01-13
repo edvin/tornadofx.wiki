@@ -67,7 +67,7 @@ class HelloWorld : View() : Initializable {
 ```
 > *HelloWorld.fxml*
 
-_Caveat: You cannot access the root node inside the `initialize` function, as the actual node is not returned from the *FXMLLoader* at that point. If you need to access the actual root node, either inject it by placing an `fx:id` attribute on it, or simply wrap the access code in a `Platform.runLater { // access root here }` block._
+_Caveat: You cannot access the root node inside the `initialize` function, as the actual node is not returned from the *FXMLLoader* at that point. If you need to access the actual root node, either inject it by placing an `fx:id` attribute on it, or simply wrap the access code in a `Platform.runLater { // access root here }` block. `runLater` will always run after the fxml is loaded, so it is a good alternative to implementing `Initializable`_
 
 ## Embedding views
 
