@@ -42,7 +42,7 @@ with(root) {
 
 ### UI built with FXML
 
-Instead of building your UI in Kotlin directly, you can also pull in the root node from an *FXML* file with the same name as the view. When loading from *FXML* you can also optionally implement the `Initializable` interface to do some post processing of the node hierarchy.
+Instead of building your UI in Kotlin directly, you can also pull in the root node from an *FXML* file with the same name as the view. You can access the root node created from *FXML* directly in `init`.
 
 ```kotlin
 class HelloWorld : View() : Initializable {
@@ -50,7 +50,7 @@ class HelloWorld : View() : Initializable {
 
     @FXML lateinit var myLabel: Label
 
-    fun initialize(location: URL, resources: ResourceBundle) {
+    init {
         myLabel.text = "Hello world"
     }
 
@@ -66,8 +66,6 @@ class HelloWorld : View() : Initializable {
 </HBox>
 ```
 > *HelloWorld.fxml*
-
-_Caveat: You cannot access the root node inside the `initialize` function, as the actual node is not returned from the *FXMLLoader* at that point. If you need to access the actual root node, either inject it by placing an `fx:id` attribute on it, or simply wrap the access code in a `Platform.runLater { // access root here }` block. `runLater` will always run after the fxml is loaded, so it is a good alternative to implementing `Initializable`_
 
 ## Embedding views
 
