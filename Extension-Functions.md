@@ -12,6 +12,11 @@ table.onUserSelect {
     editCustomer(it)
 }
 
+// Take action when selection changes
+table.onSelectionChange {
+    showCustomerDetails(it)
+}
+
 // Take action when user deletes row
 table.onUserDelete {
     deleteCustomer(it)
