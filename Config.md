@@ -13,7 +13,7 @@ class LoginScreen : View(), Initializable {
     @FXML lateinit var passwordField: Label
     @FXML lateinit var loginButton: Button
 
-    override fun initialize(location: URL, resources: ResourceBundle) {
+    override fun initialize(location: URL, resources: ResourceBundle?) {
         usernameField.text = config.string("username")
         passwordField.text = config.string("password")
 
