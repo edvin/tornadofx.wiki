@@ -2,7 +2,7 @@
 
 # Async Task Execution
 
-A responsive UI needs to make sure that no long running tasks are perform on the UI thread. In a Tornado FX application, long running tasks are typically defined in [Controllers](Controller). To ensure work is performed in the correct thread, you can use the `background` function:
+A responsive UI needs to make sure that no long running tasks are performed on the UI thread. In a Tornado FX application, long running tasks are typically defined in [Controllers](Controller). To ensure work is performed in the correct thread, you can use the `background` function:
 
 ```kotlin
 background {
