@@ -23,6 +23,6 @@ hbox {
 }
 ```
 
-The full list of available functions can be seen in the [Builders.kt](https://github.com/edvin/tornadofx/blob/master/src/main/kotlin/tornadofx/Builders.kt) source file. If you miss a feature, implement it locally and send us a [pull request](https://github.com/pulls), and we'll be happy to include it.
+The full list of available functions can be seen in the [Builders.kt](https://github.com/edvin/tornadofx/blob/master/src/main/java/tornadofx/Builders.kt) source file. If you miss a feature, send us a [pull request](https://github.com/pulls), and we'll be happy to include it.
 
 Next: [[Async Task Execution]]
