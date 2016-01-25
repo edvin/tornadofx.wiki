@@ -2,7 +2,7 @@
 
 # Error Handler
 
-By default, Tornado FX installs a custom `UncaughtExceptionHandler` called [DefaultErrorHandler](https://github.com/edvin/tornadofx/blob/master/src/main/kotlin/tornadofx/ErrorHandler.kt).
+By default, Tornado FX installs a custom `UncaughtExceptionHandler` called [DefaultErrorHandler](https://github.com/edvin/tornadofx/blob/master/src/main/java/tornadofx/ErrorHandler.kt).
 
 If an error is thrown, this error handler will pop up a dialog describing the error along with a stack trace. To configure a custom error handler, implement `Thread.UncaughtExceptionHandler` and install it:
 
