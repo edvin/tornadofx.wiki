@@ -18,7 +18,7 @@ class Customer : JsonModel {
         name.value = string("name")
     }
 
-    fun toJSON(json: JsonObjectBuilder) = json
+    fun toJSON(json: JsonBuilder) = json
         .add("id", id.value)
         .add("name", name.value)        
 }
@@ -26,6 +26,8 @@ class Customer : JsonModel {
 
 When you implement `JsonModel` you also get the `copy` function for free, which creates a copy of your model object.
 
-Tornado FX also comes with special support functions for reading and writing JSON properties. Please see the bottom of [Json.kt](https://github.com/edvin/tornadofx/blob/master/src/main/kotlin/tornadofx/Json.kt) for an exhaustive list.
+Tornado FX also comes with special support functions for reading and writing JSON properties. Please see the bottom of [Json.kt](https://github.com/edvin/tornadofx/blob/master/src/main/java/tornadofx/Json.kt) for an exhaustive list.
+
+The `JsonBuilder` is an abstraction over `javax.json.JsonObjectBuilder` that supports null values. Instead of blowing up, it silently dismisses the missing entry.
 
 Next: [[Rest Client]]
