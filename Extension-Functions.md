@@ -43,6 +43,16 @@ column.cellFormat { customer: Customer ->
 ```kotlin
 // replace all children
 pane.replaceChildren(newComponent1, newComponent2)
+
+// Reload stylesheets (also valid for Scene)
+pane.reloadStylesheets()
+```
+
+### Stage
+
+```kotlin
+// Reload stylesheets on stage focus
+stage.reloadStylesheetsOnFocus()
 ```
 
 ### All Nodes
