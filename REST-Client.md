@@ -101,6 +101,14 @@ api.configure {
 }
 ```
 
+## Connect to multiple API's
+
+You can create multiple instances of the `Rest` class by subclassing it and configuring each subclass as you wish. Injection of subclasses work seamlessly.
+
+## Sequence numbers
+
+If you do multiple http calls they will not be pooled and returned in the order you executed the calls. Any http request will return as soon as it is available. If you want to handle them in sequence, or even discard older results, you can use the `HttpResponse.seq()` function which will contain a `Long` sequence number.
+
 ## Progress indicator
 
 Tornado FX comes with a HTTP Client ProgressIndicator View. This view can be embedded in your application and will show you information about ongoing REST calls. Simply embed the `RestProgressBar` into a *ToolBar* or any other parent container:
