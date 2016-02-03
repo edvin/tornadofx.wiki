@@ -67,6 +67,11 @@ class HelloWorld : View() {
 ```
 > *HelloWorld.fxml*
 
+## View title
+
+All views have a title property. The title property of the primary view is automatically bound to
+the primary stage. The same goes for Fragments - if you open a Fragment in a modal using the `openModal()` function, the title of the modal is bound to the Fragment title.
+
 ## Embedding views
 
 A View can also contain other views. You do this by adding the root node of a subview somewhere in the node hierarchy of the master view. The views themselves are not automatically linked, but you easily add a reference property to them if you need to. When you embed views, you can either look them up via the `find` method, or inject them in the parent view.
