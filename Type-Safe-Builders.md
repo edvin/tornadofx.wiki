@@ -2,11 +2,9 @@
 
 # Type Safe Builders
 
-JavaFX is a bit verbose, as is Java. Kotlin's `apply` and `with` functions, in combination with the shortened accessor syntax and the lack of a `new` operator and other tricks goes a long way to make your code more readable.
+Builders are extension functions to the Java FX `Pane` class which enables you to create a new node, set some properties and add it to the `children` list of the parent `Pane` with very little code. The hierarchical nature of the builders makes it extremely easy to understand the ui composition with a simple glance.
 
-There is nothing wrong with sticking to pure Java FX and the Kotlin syntax. However, if you would like to cut down even further on the boiler plate, and describe your views in a declarative and consice way, you could take a look at the type safe builders of Tornado FX.
-
-The builders contain no magic. In fact, they are very simple extension functions to the Java FX `Pane` class, which enables you to create a new node, set some properties and add it to the `children` list of the parent `Pane` with very little code. The hierarchical nature of the builders makes it extremely easy to understand the ui composition with a simple glance.
+Builders also support automatic property binding for input type components like `TextField`, `ComboBox` etc.
 
 ```kotlin
 hbox {
@@ -16,6 +14,11 @@ hbox {
 
     textfield {
         promptText = "Enter your name"
+    }
+
+    // Create a row in a GridPane with a label and a bound textfield
+    row("Customer name") {
+        textfield(customer.nameProperty)
     }
 
     // You can also add nodes that are not created with the builders
