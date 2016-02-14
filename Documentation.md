@@ -3,6 +3,7 @@
 These pages aims to tell you all you need to know to be productive with Tornado FX. The pages are structured so you can read them chronologically. Please [file issues](https://github.com/edvin/tornadofx/issues) if you spot errors or think something is missing.
 
 * [[Components]] - View, Fragment and Controller explained
+* [[Application Startup]] - How to bootstrap your application
 * [[Dependency Injection]] - Find and inject your components
 * [[Config]] - Support for arbitrary per-component configuration settings
 * [[Type Safe Builders]] - Generate a Java FX object graph with builders
