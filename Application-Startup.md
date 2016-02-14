@@ -1,6 +1,8 @@
-> [Wiki](Home) ▸ [[Documentation]] ▸ **Components**
+> [Wiki](Home) ▸ [[Documentation]] ▸ **Application Startup**
 
-To start your application you extend the `tornadofx.App` class, which in turn extends `javafx.application.Application`. The only property you need to override is the reference to your primary view:
+# Application Startup
+
+To define the entrypoint for your application, you extend the `tornadofx.App` class, which in turn extends `javafx.application.Application`. The only property you need to override is the reference to your primary view:
 
 ```kotlin
 class HelloWorldApp : App() {
