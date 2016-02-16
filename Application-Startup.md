@@ -21,4 +21,8 @@ init {
 
 You can further override any JavaFX Lifecycle method if it fits your needs.
 
+## Application Instance
+
+The actual application instance is available in the global variable `FX.application`. This can come in handy if you need to reference the application, like for example when getting an instance of the `HostServicesFactory`.
+
 Next: [[Dependency Injection]]
