@@ -19,6 +19,15 @@ init {
 }
 ```
 
+## Startup Parameters
+
+Override start() or any other function that comes after it in the life cycle to access command line arguments. If you start your app with `--myoption=myvalue` you can access it via the `parameters` getter:
+
+```kotlin
+override fun start(stage: Stage) {
+    val myoption = parameters.named["myoption"]
+}
+```
 You can further override any JavaFX Lifecycle method if it fits your needs.
 
 ## Application Instance
