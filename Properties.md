@@ -49,7 +49,9 @@ class MyView: View() {
 }
 ```
 
-Now `myButton` can only be assigned a value _once_. Any subsequent assignment attempts will result in an exception. If the property is accessed before it is assigned, that will also throw an exception. It is also threadsafe with the highest concurrency achievable. If you are concerned about synchronization overhead, you can explicitly pass an argument to specify no synchronization. 
+Now `myButton` can only be assigned a value _once_. Any subsequent assignment attempts will result in an exception. If the property is accessed before it is assigned, that will also throw an exception. 
+
+It is also threadsafe with the highest concurrency achievable. If you are concerned about synchronization overhead, you can explicitly pass an argument to specify no synchronization. 
 
 ```kotlin
 var myButton: Button by singleAssign(SingleAssignThreadSafetyMode.NONE)
