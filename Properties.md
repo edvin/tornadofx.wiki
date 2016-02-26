@@ -1,0 +1,58 @@
+TornadoFX features a small set of delegates for Kotlin properties.
+
+##Single Assign Property
+
+It is not uncommon to want to save Nodes to properties in a given `View` declaration, especially when you are using [Type Safe Builders](https://github.com/edvin/tornadofx/wiki/Type-Safe-Builders). This way you have access to the Nodes later to manipulate them, such as turning them into [RxJava Observables](https://github.com/ReactiveX/RxJavaFX) or [ReactFX EventStreams](https://github.com/TomasMikula/ReactFX).
+
+The problem is you typically declare the `Node` structure in the `init { }` block, which exists outside the constructor. You cannot save the `Node` to a `val` property, and have to do it later with a `var`. If you want the property to not be nullable, you will have to use [lateinit](https://kotlinlang.org/docs/reference/properties.html#late-initialized-properties). 
+
+```kotlin
+class MyView: View() {
+        override val root = VBox()
+
+        lateinit var myButton: Button
+
+        init {
+            with(root) {
+                    myButton = button("New Entry")
+            }
+       }
+
+       //Using RxJavaFX to turn button events into Observable
+       fun getEvents(): Observable<ActionEvent> =
+            myButton.toNodeEvents(ActionEvent.Action)
+}
+```
+
+There are still two problems: 
+
+1. Since it is a mutable `var`, the `myButton` property could mistakenly be assigned multiple times
+2. Access to the `myButton` property is not necessarily threadsafe
+
+You can remedy these two problems by using the `singleAssign()` property delegate. 
+
+```kotlin
+class MyView: View() {
+        override val root = VBox()
+
+        var myButton: Button by singleAssign()
+
+        init {
+            with(root) {
+                    myButton = button("New Entry")
+            }
+       }
+
+       //Using RxJavaFX to turn button events into Observable
+       fun getEvents(): Observable<ActionEvent> =
+            myButton.toNodeEvents(ActionEvent.Action)
+}
+```
+
+Now `myButton` can only be assigned a value _once_. Any subsequent assignment attempts will result in an exception. If the property is accessed before it is assigned, that will also throw an exception. It is also threadsafe with the highest concurrency achievable. If you are concerned about synchronization overhead, you can explicitly pass an argument to specify no synchronization. 
+
+```kotlin
+var myButton: Button by singleAssign(SingleAssignThreadSafetyMode.NONE)
+``` 
+
+If your application is at all multithreaded, it is recommended to not disable the synchronization. 
