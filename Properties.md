@@ -4,7 +4,7 @@ TornadoFX features a small set of delegates for Kotlin properties.
 
 It is not uncommon to want to save Nodes to properties in a given `View` declaration, especially when you are using [Type Safe Builders](https://github.com/edvin/tornadofx/wiki/Type-Safe-Builders). This way you have access to the Nodes later to manipulate them, such as turning them into [RxJava Observables](https://github.com/ReactiveX/RxJavaFX) or [ReactFX EventStreams](https://github.com/TomasMikula/ReactFX).
 
-The problem is you typically declare the `Node` structure in the `init { }` block, which exists outside the constructor. You cannot save the `Node` to a `val` property, and have to do it later with a `var`. If you want the property to not be nullable, you will have to use [lateinit](https://kotlinlang.org/docs/reference/properties.html#late-initialized-properties). 
+The problem is you typically declare the `Node` structure in the `init { }` block, which exists outside the constructor. You cannot save the `Node` to a `val` property. You have to do it later with a `var`. If you want the property to not be nullable, you will have to use the [lateinit](https://kotlinlang.org/docs/reference/properties.html#late-initialized-properties) modifier.
 
 ```kotlin
 class MyView: View() {
