@@ -58,3 +58,5 @@ var myButton: Button by singleAssign(SingleAssignThreadSafetyMode.NONE)
 ``` 
 
 If your application is at all multithreaded, it is recommended to not disable the synchronization. 
+
+Next: [[Type Safe Builders]]
