@@ -6,7 +6,7 @@ TornadoFX features a small set of delegates for Kotlin properties.
 
 ## Property delegate
 
-Generating JavaFX properties is a bit verbose, even in Kotlin. The traditional way looks like this:
+Generating JavaFX properties is a bit verbose, even in Kotlin. The conventional way looks like this:
 
 ```kotlin
 private val fooProperty by lazy { SimpleObjectProperty<T>() }
@@ -15,16 +15,16 @@ var foo: T
     get() = fooProperty.get()
     set(value) = fooProperty.set(value)
 ```
-> A private property called `foo` with a method to expose the property and getters and setters for the value
+> A private property called `foo` with a method exposes the property and getters and setters for the value
 
-TornadoFX improves upon this structure in several ways to reduce boiler plate. Firstly, you can use a property delegate to create the getter and setter:
+TornadoFX improves upon this structure in several ways to reduce boiler plate code. First, you can use a property delegate to create the getter and setter:
 
 ```kotlin
 private val fooProperty = SimpleObjectProperty<String>()
 fun fooProperty() = fooProperty
 var foo = property(fooProperty)
 ```
-> A private property with a method to expose the property and automatic generation of getters and setters
+> A private property with a method exposes the property and automatic generation of getters and setters
 
 By using the property delegate, the code is smaller and easier to read. However, there is an even shorter version available:
 
