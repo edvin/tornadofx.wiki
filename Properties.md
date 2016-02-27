@@ -1,6 +1,42 @@
+> [Wiki](Home) ▸ [[Documentation]] ▸ **Properties**
+
+# JavaFX Properties enhancements
+
 TornadoFX features a small set of delegates for Kotlin properties.
 
-##Single Assign Property
+## Property delegate
+
+Generating JavaFX properties is a bit verbose, even in Kotlin. The traditional way looks like this:
+
+```kotlin
+private val fooProperty by lazy { SimpleObjectProperty<T>() }
+fun fooProperty() = fooProperty
+var foo: T
+    get() = fooProperty.get()
+    set(value) = fooProperty.set(value)
+```
+> A private property called `foo` with a method to expose the property and getters and setters for the value
+
+TornadoFX improves upon this structure in several ways to reduce boiler plate. Firstly, you can use a property delegate to create the getter and setter:
+
+```kotlin
+private val fooProperty = SimpleObjectProperty<String>()
+fun fooProperty() = fooProperty
+var foo = property(fooProperty)
+```
+> A private property with a method to expose the property and automatic generation of getters and setters
+
+By using the property delegate, the code is smaller and easier to read. However, there is an even shorter version available:
+
+```kotlin
+var foo by property<String>()
+fun fooProperty() = getProperty(ClassName::foo)
+```
+> A delegate that wraps the generated property to create getters and setters and a method that extracts the property from the delegate.
+
+This last version requires generics, so it might not be suited for mobile applications due to performance concerns. `ClassName` above is a reference to the class where there property is defined.
+
+## Single Assign Property
 
 It is not uncommon to want to save Nodes to properties in a given `View` declaration, especially when you are using [Type Safe Builders](https://github.com/edvin/tornadofx/wiki/Type-Safe-Builders). This way you have access to the Nodes later to manipulate them, such as turning them into [RxJava Observables](https://github.com/ReactiveX/RxJavaFX) or [ReactFX EventStreams](https://github.com/TomasMikula/ReactFX).
 
