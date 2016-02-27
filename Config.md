@@ -1,3 +1,5 @@
+> [Wiki](Home) ▸ [[Documentation]] ▸ **Config**
+
 # Per-component configuration
 
 Each component can have arbitrary configuration settings that will be saved as property files in a folder called `config` inside the current program folder.
@@ -68,4 +70,4 @@ with (config) {
 }
 ```
 
-Next: [[Type Safe Builders]]
+Next: [[Properties]]
