@@ -10,7 +10,7 @@ Builders also support automatic property binding for input type components like 
 
 
 ###Example 1
-####A `VBox` containing two `HBox` components
+####A VBox containing two HBox components
 
 Each `HBox` contains a `Label` and a `TextField`, both which utilize a `margin` constraint within the `HBox`. The `TextField` components are also set to use the maximum allowable width.
 
@@ -49,7 +49,7 @@ class MyView : View() {
 ![](http://i.imgur.com/yxL6yuh.png)
 
 ##Example 2
-#### A `TableView`
+#### A TableView
 You can build an entire `TableView`, complete with custom cell renderers and column value mappings, with a succinct builder structure. 
 
 ```kotlin
@@ -81,6 +81,7 @@ class MyView : View() {
 ```
 
 **RENDERED UI**
+
 ![](http://i.imgur.com/I30x9a8.png)
 
 Note that values for columns can be mapped in two ways.
@@ -106,7 +107,7 @@ The `cellFormat()` function can be called on a `TableColumn` and accepts a lambd
 ```
 
 ###Example 3
-####A `TabPane` with tabs containing `GridPane` layouts as well as a `TableView`.
+####A TabPane with tabs containing GridPane layouts as well as a TableView
 
 ```kotlin
 class MyView : View() {
