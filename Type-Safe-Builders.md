@@ -98,8 +98,8 @@ class MyView : View() {
                     vhGrow = Priority.ALWAYS
                 }
                 items = FXCollections.observableArrayList("Alpha", "Beta", "Gamma", "Delta", "Epsilon", "Zeta", "Eta")
-                column<String>("String") { ReadOnlyStringWrapper(it.value) }
-                column<Int>("Length", String::length)
+                column<String>("String") { SimpleStringProperty(it.value) }
+                column("Length", String::length)
             }
         }
     }
@@ -113,11 +113,11 @@ class MyView : View() {
 Note that values for columns can be mapped in two ways.
 
 ```kotlin
-column<String>("String") { ReadOnlyStringWrapper(it.value) }
-column<Int>("Length", String::length)
+column<String>("String") { SimpleStringProperty(it.value) }
+column("Length", String::length)
 ```
 
-The first is a lambda that specifies an `ObservableValue` off your domain object in some form, which in this case is a `ReadOnlyStringWrapper`. The second uses non-observable fields with getters (and setters if they are mutable) in your domain object (this approach uses reflection). 
+The first is a lambda that specifies an `ObservableValue` off your domain object in some form, which in this case is a `SimpleStringProperty`. The second is a much more succinct syntax that supports `ObervableValue` and non-`ObservableValue` properties. Notice that no type arguments are needed either, and this is the recommended way to map columns.
 
 You can also specify custom cell formatters quickly right within the builder.
 
@@ -133,8 +133,8 @@ class MyView : View() {
                     vhGrow = Priority.ALWAYS
                 }
                 items = FXCollections.observableArrayList("Alpha", "Beta", "Gamma", "Delta", "Epsilon", "Zeta", "Eta")
-                column<String>("String") { ReadOnlyStringWrapper(it.value) }
-                column<Int>("Length", String::length)
+                column("String") { SimpleStringProperty(it.value) }
+                column("Length", String::length)
                         .cellFormat {
                             if (it == 4) {
                                 style = "-fx-background-color:#8b0000; -fx-text-fill:white"
