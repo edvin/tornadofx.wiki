@@ -48,7 +48,7 @@ class MyView : View() {
 
 ![](http://i.imgur.com/yxL6yuh.png)
 
-Note also you can add `Node` instances to a builder without using builders for them. This is helpful if you have `Node` components existing outside your `Builder` or are working with `Node` items that don't have builder support. You can then call the Kotlin stdlib function `apply()` to then maintain the "builder flow". 
+Note also you can add `Node` instances to a builder without using builders for them. This is helpful if you have `Node` components existing outside your builder or are working with `Node` items that don't have builder support. You can then call the Kotlin stdlib function `apply()` to then maintain the "builder flow". 
 
 ```kotlin
 
