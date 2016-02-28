@@ -190,7 +190,7 @@ class MyView : View() {
                         }
                         items = FXCollections.observableArrayList("Alpha","Beta","Gamma","Delta","Epsilon","Zeta","Eta")
                         column<String>("String") { ReadOnlyStringWrapper(it.value) }
-                        column<Int>("Length", String::length )
+                        column("Length", String::length )
                                 .cellFormat {
                                     if (it ==4) {
                                         style = "-fx-background-color:#8b0000; -fx-text-fill:white"
