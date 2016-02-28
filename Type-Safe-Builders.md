@@ -85,115 +85,91 @@ class MyView : View() {
 ##Example 2
 #### A TableView
 You can build an entire `TableView`, complete with a backing list and column value mappings, with a succinct builder structure. 
+
+Say you have the given domain object `Person`. 
+
+```kotlin
+class Person(id: Int, name: String, birthday: LocalDate) {
+    var id by property<Int>()
+    fun idProperty() = getProperty(Person::id)
+
+    var name by property<String>()
+    fun nameProperty() = getProperty(Person::name)
+
+    var birthday by property<LocalDate>()
+    fun birthdayProperty() = getProperty(Person::birthday)
+
+    //assume today is 2016-02-28
+    val age: Int get() = Period.between(birthday, LocalDate.now()).years
+
+    init {
+        this.id = id
+        this.name = name
+        this.birthday = birthday
+    }
+}
+```
+
+You can easily declare a `TableView` using a succint builder. 
+
 ```kotlin 
-
 class MyView : View() {
 
     override val root = VBox()
 
+    private val persons = FXCollections.observableArrayList<Person>(
+            Person(1,"Samantha Stuart",LocalDate.of(1981,12,4)),
+            Person(2,"Tom Marks",LocalDate.of(2001,1,23)),
+            Person(3,"Stuart Gills",LocalDate.of(1989,5,23)),
+            Person(3,"Nicole Williams",LocalDate.of(1998,8,11))
+    )
+
     init {
         with(root) {
-            tableview<String> {
-                items = FXCollections.observableArrayList("Alpha", "Beta", "Gamma", "Delta", "Epsilon", "Zeta", "Eta")
-                column<String>("String") { SimpleStringProperty(it.value) }
-                column("Length", String::length)
+            tableview<Person> {
+                items = persons
+                column("ID",Person::id)
+                column("Name", Person::name)
+                column("Birthday", Person::birthday)
+                column("Age",Person::age)
             }
         }
     }
 }
+
 ```
 
 **RENDERED UI**
 
-![](http://i.imgur.com/IYmKGZj.png)
+![](https://i.imgur.com/AGMCP8S.png)
 
-Note that values for columns can be mapped in two ways.
-
-```kotlin
-column<String>("String") { SimpleStringProperty(it.value) }
-column("Length", String::length)
-```
-
-The first is a lambda that specifies an `ObservableValue` off your domain object in some form, which in this case is a `SimpleStringProperty`. The second is a much more succinct syntax that supports `ObervableValue` and non-`ObservableValue` properties. Notice that no type arguments are needed either, and this is the recommended way to map columns.
-
-You can also specify custom cell formatters quickly right within the builder.
+You can also specify custom cell formatters quickly right within the builder by called `cellFormat()` on a `TableColumn. For example, we can highlight cells in red below where the Age is less than 18. 
 
 ```kotlin
 class MyView : View() {
 
     override val root = VBox()
 
-    init {
-        with(root) {
-            tableview<String> {
-                items = FXCollections.observableArrayList("Alpha", "Beta", "Gamma", "Delta", "Epsilon", "Zeta", "Eta")
-                column("String") { SimpleStringProperty(it.value) }
-                column("Length", String::length)
-                        .cellFormat {
-                            if (it == 4) {
-                                style = "-fx-background-color:#8b0000; -fx-text-fill:white"
-                                text = it.toString()
-                            } else {
-                                text = it.toString()
-                            }
-                        }
-            }
-        }
-    }
-}
-```
-
-**RENDERED UI**
-
-![](http://i.imgur.com/I30x9a8.png)
-
-The `cellFormat()` function can be called on a `TableColumn` and accepts a lambda specifying how to render a cell based on the provided value. In this case, the "Length" column will format cells red if the value of the String's `length` is 4.
-
-```kotlin
-.cellFormat {
-    if (it == 4) {
-        style = "-fx-background-color:#8b0000; -fx-text-fill:white"
-            text = it.toString()
-    } else {
-         text = it.toString()
-    }
-}
-```
-
-###Example 3
-####A TabPane with tabs containing GridPane layouts as well as a TableView
-
-```kotlin
-class MyView : View() {
-
-    override val root = GridPane()
+    private val persons = FXCollections.observableArrayList<Person>(
+            Person(1,"Samantha Stuart",LocalDate.of(1981,12,4)),
+            Person(2,"Tom Marks",LocalDate.of(2001,1,23)),
+            Person(3,"Stuart Gills",LocalDate.of(1989,5,23)),
+            Person(3,"Nicole Williams",LocalDate.of(1998,8,11))
+    )
 
     init {
         with(root) {
-            tabpane {
-                gridpaneConstraints {
-                    vhGrow = Priority.ALWAYS
-                }
-                tab("Report", HBox()) {
-                   label("Report goes here")
-                }
-                tab("Data", GridPane()) {
-                    tableview<String> {
-                        gridpaneConstraints {
-                            vhGrow = Priority.ALWAYS
-                        }
-                        items = FXCollections.observableArrayList("Alpha","Beta","Gamma","Delta","Epsilon","Zeta","Eta")
-                        column<String>("String") { ReadOnlyStringWrapper(it.value) }
-                        column("Length", String::length )
-                                .cellFormat {
-                                    if (it ==4) {
-                                        style = "-fx-background-color:#8b0000; -fx-text-fill:white"
-                                        text = it.toString()
-                                    }
-                                    else {
-                                        text = it.toString()
-                                    }
-                                }
+            tableview<Person> {
+                items = persons
+                column("ID",Person::id)
+                column("Name", Person::name)
+                column("Birthday", Person::birthday)
+                column("Age",Person::age).cellFormat {
+                    if (it < 18) {
+                        style = "-fx-background-color:#8b0000; -fx-text-fill:white"
+                        text = it.toString()
+                    } else {
+                        text = it.toString()
                     }
                 }
             }
@@ -204,7 +180,61 @@ class MyView : View() {
 
 **RENDERED UI**
 
-![](http://i.imgur.com/SAicQf7.png) ![](http://i.imgur.com/lzM0dd0.png)
+![](https://i.imgur.com/My2GUEv.png)
+
+###Example 3
+####A TabPane with tabs containing GridPane layouts as well as a TableView
+
+There are several builders for layouts including `GridPane`, `BorderPane`, `VBox`, and `HBox`. There are even builders to set up a `TabePane` with multiple `Tab` items, each containing a specified `Pane`. 
+
+This shows how easily we can compose complex layouts with minimal code. 
+
+```kotlin
+class MyView : View() {
+
+    override val root = GridPane()
+
+    private val persons = FXCollections.observableArrayList<Person>(
+            Person(1, "Samantha Stuart", LocalDate.of(1981, 12, 4)),
+            Person(2, "Tom Marks", LocalDate.of(2001, 1, 23)),
+            Person(3, "Stuart Gills", LocalDate.of(1989, 5, 23)),
+            Person(3, "Nicole Williams", LocalDate.of(1998, 8, 11))
+    )
+
+    init {
+        with(root) {
+            tabpane {
+                gridpaneConstraints {
+                    vhGrow = Priority.ALWAYS
+                }
+                tab("Report", HBox()) {
+                    label("Report goes here")
+                }
+                tab("Data", GridPane()) {
+                    tableview<Person> {
+                        items = persons
+                        column("ID", Person::id)
+                        column("Name", Person::name)
+                        column("Birthday", Person::birthday)
+                        column("Age", Person::age).cellFormat {
+                            if (it < 18) {
+                                style = "-fx-background-color:#8b0000; -fx-text-fill:white"
+                                text = it.toString()
+                            } else {
+                                text = it.toString()
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+```
+
+**RENDERED UI**
+
+![](https://i.imgur.com/GOTKTOp.png)  ![](https://i.imgur.com/9VYAZTZ.png)
 
 
 Next: [[Async Task Execution]]
