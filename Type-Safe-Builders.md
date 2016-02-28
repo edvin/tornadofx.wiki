@@ -49,7 +49,7 @@ class MyView : View() {
 
 ![](http://i.imgur.com/yxL6yuh.png)
 
-Note also you can add `Node` instances to a builder without using builders for them. This is helpful if you have `Node` components existing outside your builder or are working with `Node` items that don't have builder support. You can then call the Kotlin stdlib function `apply()` to then maintain the "builder flow". 
+Note also you can add `Node` instances to a builder without using their builder equivalents This is helpful if you have `Node` components existing outside your builder or are working with `Node` items that have no builder support. You can then call the Kotlin stdlib function `apply()` to then maintain the "builder flow". 
 
 ```kotlin
 
@@ -110,7 +110,7 @@ class Person(id: Int, name: String, birthday: LocalDate) {
 }
 ```
 
-You can easily declare a `TableView` using a succint builder. 
+You can easily declare a `TableView` using a builder. 
 
 ```kotlin 
 class MyView : View() {
@@ -143,7 +143,9 @@ class MyView : View() {
 
 ![](https://i.imgur.com/AGMCP8S.png)
 
-You can also specify custom cell formatters quickly right within the builder by called `cellFormat()` on a `TableColumn. For example, we can highlight cells in red below where the Age is less than 18. 
+Note that the four data properties are in fact JavaFX Properties while the `age` property is not. The `TableView` builder is smart enough to work with either pattern and handle that abstraction, even accounting for both getters and setters.
+
+You can also specify custom cell formatters quickly by calling `cellFormat()` on a `TableColumn`. For example, we can highlight cells in red below where the Age is less than 18. 
 
 ```kotlin
 class MyView : View() {
