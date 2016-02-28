@@ -85,6 +85,41 @@ class MyView : View() {
 ##Example 2
 #### A TableView
 You can build an entire `TableView`, complete with custom cell renderers and column value mappings, with a succinct builder structure. 
+```kotlin 
+
+class MyView : View() {
+
+    override val root = GridPane()
+
+    init {
+        with(root) {
+            tableview<String> {
+                gridpaneConstraints {
+                    vhGrow = Priority.ALWAYS
+                }
+                items = FXCollections.observableArrayList("Alpha", "Beta", "Gamma", "Delta", "Epsilon", "Zeta", "Eta")
+                column<String>("String") { ReadOnlyStringWrapper(it.value) }
+                column<Int>("Length", String::length)
+            }
+        }
+    }
+}
+```
+
+**RENDERED UI**
+
+![](http://i.imgur.com/IYmKGZj.png)
+
+Note that values for columns can be mapped in two ways.
+
+```kotlin
+column<String>("String") { ReadOnlyStringWrapper(it.value) }
+column<Int>("Length", String::length)
+```
+
+The first is a lambda that specifies an `ObservableValue` off your domain object in some form, which in this case is a `ReadOnlyStringWrapper`. The second uses non-observable fields with getters (and setters if they are mutable) in your domain object (this approach uses reflection). 
+
+You can also specify custom cell formatters quickly right within the builder.
 
 ```kotlin
 class MyView : View() {
@@ -117,15 +152,6 @@ class MyView : View() {
 **RENDERED UI**
 
 ![](http://i.imgur.com/I30x9a8.png)
-
-Note that values for columns can be mapped in two ways.
-
-```kotlin
-column<String>("String") { ReadOnlyStringWrapper(it.value) }
-column<Int>("Length", String::length)
-```
-
-The first is a lambda that specifies an `ObservableValue` off your domain object in some form, which in this case is a `ReadOnlyStringWrapper`. The second uses non-observable fields with getters (and setters if they are mutable) in your domain object (this approach uses reflection). 
 
 The `cellFormat()` function can be called on a `TableColumn` and accepts a lambda specifying how to render a cell based on the provided value. In this case, the "Length" column will format cells red if the value of the String's `length` is 4.
 
