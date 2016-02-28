@@ -89,14 +89,11 @@ You can build an entire `TableView`, complete with a backing list and column val
 
 class MyView : View() {
 
-    override val root = GridPane()
+    override val root = VBox()
 
     init {
         with(root) {
             tableview<String> {
-                gridpaneConstraints {
-                    vhGrow = Priority.ALWAYS
-                }
                 items = FXCollections.observableArrayList("Alpha", "Beta", "Gamma", "Delta", "Epsilon", "Zeta", "Eta")
                 column<String>("String") { SimpleStringProperty(it.value) }
                 column("Length", String::length)
@@ -124,14 +121,11 @@ You can also specify custom cell formatters quickly right within the builder.
 ```kotlin
 class MyView : View() {
 
-    override val root = GridPane()
+    override val root = VBox()
 
     init {
         with(root) {
             tableview<String> {
-                gridpaneConstraints {
-                    vhGrow = Priority.ALWAYS
-                }
                 items = FXCollections.observableArrayList("Alpha", "Beta", "Gamma", "Delta", "Epsilon", "Zeta", "Eta")
                 column("String") { SimpleStringProperty(it.value) }
                 column("Length", String::length)
