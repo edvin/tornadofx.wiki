@@ -84,7 +84,7 @@ class MyView : View() {
 
 ##Example 2
 #### A TableView
-You can build an entire `TableView`, complete with custom cell renderers and column value mappings, with a succinct builder structure. 
+You can build an entire `TableView`, complete with a backing list and column value mappings, with a succinct builder structure. 
 ```kotlin 
 
 class MyView : View() {
