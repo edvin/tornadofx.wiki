@@ -20,7 +20,7 @@ You can ofcourse just catch and handle any error directly in the background oper
 
 ### Async Items for data driven components
 
-The pattern described above can be further optimized for data driven components like `TableView`, `ListView` and `ComboBox` by utilizing the `asyncItems` function. Think of it as a setter that retrieves the data on a background thread and applies it on the ui thread automatically:
+The pattern described above can be further optimized for data driven components like `TableView`, `ListView` and `ComboBox` by utilizing the `asyncItems` function. Think of it as a setter that retrieves the data on a background thread and applies it to the `items` property on the ui thread automatically:
 
 ```kotlin
 tableView.asyncItems { controller.listItems() }
