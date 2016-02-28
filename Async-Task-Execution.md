@@ -18,7 +18,7 @@ If an error occurs in the background operation, the default [[Error Handler]] is
 
 You can ofcourse just catch and handle any error directly in the background operation, or install a different error handler by calling the `Task#setOnFailed` function. Infact, you can augment your Task in all the usual ways the Task interface allows for.
 
-### Async Items for datadriven components
+### Async Items for data driven components
 
 The pattern described above can be further optimized for data driven components like `TableView`, `ListView` and `ComboBox` by utilizing the `asyncItems` function. Think of it as a setter that retrieves the data on a background thread and applies it on the ui thread automatically:
 
