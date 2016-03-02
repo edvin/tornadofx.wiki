@@ -117,4 +117,4 @@ Tornado FX comes with a HTTP Client ProgressIndicator View. This view can be emb
 toolbar.add(RestProgressBar::class)
 ```
 
-Next: [[Error Handler]]
+Next: [[i18n]]
