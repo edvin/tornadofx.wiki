@@ -238,5 +238,53 @@ class MyView : View() {
 
 ![](https://i.imgur.com/GOTKTOp.png)  ![](https://i.imgur.com/9VYAZTZ.png)
 
+###Example 4
+####Menu Builders
+
+You can also use the type-safe builders to create menus, including menus inside `MenuBar` or `ContextMenu` nodes. 
+
+```kotlin
+class MenuView: View() {
+
+    override val root = VBox()
+
+    init {
+        with(root) {
+            menubar {
+                menu("File") {
+                    menu("Switch Account") {
+                        menuItem("Facebook") { println("Switching to Facebook") }
+                        menuItem("Twitter") { println("Switching to Twitter") }
+                    }
+                    separator()
+                    menuItem("Save") { println("Saving") }
+                    menuItem("Exit") { println("Exiting")}
+                }
+                menu("Edit") {
+                    menuItem("Copy") { println("Copying") }
+                    menuItem("Paste") { println("Pasting") }
+                    separator()
+                    menu("Options") {
+                        menuItem("Account") { println("Launching Account Options") }
+                        menuItem("Security") { println("Launching Security Options") }
+                        menuItem("Appearance") { println("Launching Appearance Options") }
+                    }
+                }
+            }
+        }
+    }
+}
+```
+
+**RENDERED UI**
+![](https://cloud.githubusercontent.com/assets/7420801/13550352/4b5b745c-e2e1-11e5-94f1-fe9362c78b8f.png)
+
+You can also specify accelerator and/or graphic node arguments for each `menuitem`.
+
+```kotlin
+menuitem("Facebook", KeyCombination.valueOf("Shortcut+F"), Icons.Facebook) {
+    println("Switching to Facebook")
+}
+```
 
 Next: [[Async Task Execution]]
