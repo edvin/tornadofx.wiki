@@ -282,7 +282,7 @@ class MenuView: View() {
 You can also specify accelerator and/or graphic node arguments for each `menuitem`.
 
 ```kotlin
-menuitem("Facebook", KeyCombination.valueOf("Shortcut+F"), Icons.Facebook) {
+menuitem("Facebook", Icons.Facebook, KeyCombination.valueOf("Shortcut+F")) {
     println("Switching to Facebook")
 }
 ```
