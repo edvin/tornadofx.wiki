@@ -70,4 +70,4 @@ with (config) {
 }
 ```
 
-Next: [[Properties]]
+Next: [[Resources]]
