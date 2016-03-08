@@ -6,6 +6,7 @@ These pages aim to tell you all you need to know to be productive with Tornado F
 * [[Application Startup]] - How to bootstrap your application
 * [[Dependency Injection]] - Find and inject your components
 * [[Config]] - Support for arbitrary per-component configuration settings
+* [[Resources]] - Easy access to application resources
 * [[Properties]] - JavaFX Properties enhancements
 * [[Logging]] - Convenient logging in your apps
 * [[Type Safe Builders]] - Generate a Java FX object graph with builders
