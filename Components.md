@@ -58,7 +58,7 @@ class HelloWorld : View() {
 ```
 > The view is loaded from *FXML* and the Label is injected with the *@FXML* annotation.
 
-You can alternatively place the view anywhere you like and specify it's location:
+You can alternatively place the FXML anywhere you like and specify it's location:
 
 ```kotlin
 override val root: HBox by fxml("my/view.fxml")
