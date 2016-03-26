@@ -287,7 +287,7 @@ menuitem("Facebook", Icons.Facebook, KeyCombination.valueOf("Shortcut+F")) {
 }
 ```
 
-### TreeTableView
+### TreeView
 
 Let's create a hierarchical view of persons by the department they work in.
 
@@ -350,7 +350,9 @@ populate { parent ->
 }
 ```
 
-A more natural example could be sorting leaders by their employees:
+### TreeTableView
+
+Let's sort leaders by their employees in a `TreeTableView` with three columns.
 
 ![](http://i.imgur.com/vIxwhuS.png)
 
