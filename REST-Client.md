@@ -12,14 +12,13 @@ If you mostly access the same api on every call, you can set a base uri so subse
 
 ```kotlin
 class MyApp : App() {
+    val api: Rest by inject()
+
     init {
-        val api = find(Rest::class)
         api.baseURI = "http://contoso.com/api"
     }
 }
 ```
-
-Inject the `Rest` controller into your controllers in the [normal way](Dependency Injection).
 
 ## Basic operations
 
