@@ -16,15 +16,19 @@ class Customer : JsonModel {
     var name by property<String>()
     fun nameProperty() = getProperty(Customer::name)
 
-    fun updateModel(json: JsonObject) = with(json) {
-        id.value = int("id")
-        name.value = string("name")
+    override fun updateModel(json: JsonObject) {
+        with(json) {
+            id = int("id")
+            name = string("name")
+        }
     }
 
-    fun toJSON(json: JsonBuilder) = with(json) {
-        add("id", id.value)
-        add("name", name.value)
-    }        
+    override fun toJSON(json: JsonBuilder) {
+        with(json) {
+            add("id", id)
+            add("name", name)
+        }
+    }
 }
 ```
 > JsonModel with getters/setters and property() accessor functions to be JavaFX Property compatible
