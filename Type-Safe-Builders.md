@@ -287,4 +287,105 @@ menuitem("Facebook", Icons.Facebook, KeyCombination.valueOf("Shortcut+F")) {
 }
 ```
 
+### TreeTableView
+
+Let's create a hierarchical view of persons by the department they work in.
+
+![](http://i.imgur.com/khUVRwF.png)
+
+```kotlin
+val persons = listOf(
+        Person("Mary Hanes","Marketing"),
+        Person("Steve Folley","Customer Service"),
+        Person("John Ramsy","IT Help Desk"),
+        Person("Erlick Foyes","Customer Service"),
+        Person("Erin James","Marketing"),
+        Person("Jacob Mays","IT Help Desk"),
+        Person("Larry Cable","Customer Service")
+)
+
+// Create Person objects for the departments with the department name as Person.name
+val departments = persons.map { it.department }.distinct().map { Person(it, "") }
+
+val view = TreeView<Person>().apply {
+    // Create root item
+    root = TreeItem(Person("Departments", ""))
+
+    // Make sure the text in each TreeItem is the name of the Person
+    cellFormat { text = it.name }
+
+    // Generate items. Children of the root item will contain departments
+    populate { parent ->
+        if (parent == root) departments else persons.filter { it.department == parent.value.name }
+    }
+}
+```
+
+The populate function is called for each TreeItem. If the TreeItem returns any children, the populate function will again be called for each child. This way, you can keep recursing as deep as you want.
+
+We first check if the parent sent in is the root node. This is how we know to just return the list of departments. For the next iteration the parent will be a TreeItem holding a department. Simply filter out all Person objects that has the same department. This is where it gets ugly when you repurpose the same domain object for both Department and Person. To solve this, one should create a common data class, or simply type the TreeView as TreeView<*> and create a data class for Department as well:
+
+```kotlin
+data class Department(val name: String)
+
+// Create Department objects for the departments by getting distinct values from Person.department
+val departments = persons.map { it.department }.distinct().map { Department(it) }
+
+// Type safe way of extracting the correct TreeItem text
+cellFormat {
+    text = when (it) {
+        is String -> it
+        is Department -> it.name
+        is Person -> it.name
+        else -> throw IllegalArgumentException("Invalid value type")
+    }
+}
+
+// Generate items. Children of the root item will contain departments, children of departments are filtered
+populate { parent ->
+    val value = parent.value
+    if (parent == root) departments
+    else if (value is Department) persons.filter { it.department == value.name }
+    else null
+}
+```
+
+A more natural example could be sorting leaders by their employees:
+
+![](http://i.imgur.com/vIxwhuS.png)
+
+```kotlin
+class Person(val name: String, val department: String, val email: String, val employees: List<Person> = emptyList())
+
+val persons = FXCollections.observableArrayList(
+        Person("Mary Hanes", "IT Administration", "mary.hanes@contoso.com", listOf(
+            Person("Jacob Mays", "IT Help Desk", "jacob.mays@contoso.com"),
+            Person("John Ramsy", "IT Help Desk", "john.ramsy@contoso.com"))),
+        Person("Erin James", "Human Resources", "erin.james@contoso.com", listOf(
+            Person("Erlick Foyes", "Customer Service", "erlick.foyes@contoso.com"),
+            Person("Steve Folley", "Customer Service", "steve.folley@contoso.com"),
+            Person("Larry Cable", "Customer Service", "larry.cable@contoso.com")))
+)
+
+val tableview = TreeTableView<Person>().apply {
+    column("Name", Person::name)
+    column("Department", Person::department)
+    column("Email", Person::email)
+
+    /// Create the root item that holds all top level employees
+    root = TreeItem(Person("Employees by leader", "", "", persons))
+
+    // Always return employees under the current person
+    populate { it.value.employees }
+
+    // Expand the two first levels
+    root.isExpanded = true
+    root.children.forEach { it.isExpanded = true }
+
+    // Resize to display all elements on the first two levels
+    resizeColumnsToFitContent()
+}
+```
+> The `populate` function merely returns the employees of the Person that was passed in.
+
 Next: [[Async Task Execution]]
