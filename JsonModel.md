@@ -10,19 +10,24 @@ The [[REST Client]] that comes with Tornado FX can convert data to and from the 
 
 ```kotlin
 class Customer : JsonModel {
-    val id = SimpleIntegerProperty()
-    val name = SimpleStringProperty()
+    var id by property<Int>()
+    fun idProperty() = getProperty(Customer::id)
 
-    fun updateModel(json: JsonObject) = json.apply {
+    var name by property<String>()
+    fun nameProperty() = getProperty(Customer::name)
+
+    fun updateModel(json: JsonObject) = with(json) {
         id.value = int("id")
         name.value = string("name")
     }
 
-    fun toJSON(json: JsonBuilder) = json
-        .add("id", id.value)
-        .add("name", name.value)        
+    fun toJSON(json: JsonBuilder) = with(json) {
+        add("id", id.value)
+        add("name", name.value)
+    }        
 }
 ```
+> JsonModel with getters/setters and property() accessor functions to be JavaFX Property compatible
 
 When you implement `JsonModel` you also get the `copy` function for free, which creates a copy of your model object.
 
