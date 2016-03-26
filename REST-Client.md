@@ -44,6 +44,8 @@ How you provide the type argument to the `toModel` function is a matter of taste
 
 These functions take an optional parameter with either a `JsonObject` or a `JsonModel` that will be the payload of your request, converted to a JSON string.
 
+See the [[JsonModel]] page for more information on the JSON support in TornadoFX.
+
 The following example updates a customer object.
 
 ```kotlin
