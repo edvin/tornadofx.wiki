@@ -100,7 +100,7 @@ authInterceptor = { engine ->
 
 For a more advanced example of configuring the underlying client, take a look at how basic authentication is implemented in the `HttpClientEngine.setBasicAuth` function in [Rest.kt](https://github.com/edvin/tornadofx/blob/master/src/main/java/tornadofx/Rest.kt).
 
-## Intercept failed calls
+## Intercepting calls
 
 You can for example show a login screen if an HTTP call fails with statusCode 401:
 
@@ -123,6 +123,8 @@ The engine used by a new Rest client is configured with the `engineProvider` of 
 Rest.engineProvider = { rest -> HttpClientEngine(rest) }
 ```
 > The `engineProvider` returns a concrete `engine` implementation that is given the current `Rest` instance as argument.
+
+You can override the configured `engine` in a `Rest` instance at any time.
 
 ## Sequence numbers
 
