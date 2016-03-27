@@ -14,5 +14,6 @@ These pages aim to tell you all you need to know to be productive with Tornado F
 * [[Extension Functions]] - Extension functions that keep your code lean and readable
 * [[JsonModel]] - Convert your domain models to and from JSON
 * [[REST Client]] - Communicate with an HTTP Endpoint
+* [[Charts]] - Charts
 * [[i18n]] - Internationalization support
 * [[Error Handler]] - Error reporting UI
