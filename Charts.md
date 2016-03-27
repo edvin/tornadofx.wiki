@@ -1,0 +1,55 @@
+> [Wiki](Home) ▸ [[Documentation]] ▸ **Charts**
+
+# Charts
+
+Use the chart builders to easily and expressively create impressive charts.
+
+## PieChart
+
+Although the PieChart uses a different data type than the rest of the XY based charts, the TornadoFX provides a uniform interface to create them.
+
+```kotlin
+piechart("Imported Fruits") {
+    data("Grapefruit", 12.0)
+    data("Oranges", 25.0)
+    data("Plums", 10.0)
+    data("Pears", 22.0)
+    data("Apples", 30.0)
+}
+```
+> The PieChart builder is initialized with a title before the data points are added
+
+![](https://docs.oracle.com/javase/8/javafx/user-interface-tutorial/img/pie-fruits.png)
+
+## XYChart
+
+The other charts are created in much the same way, but they support multiple series. The following example illustrate usage for `BarChart`, `StackedBarChart`, `LineChart`, `AreaChart` and `BubbleChart`:
+
+```kotlin
+barchart("Stock Monitoring, 2010", CategoryAxis(), NumberAxis()) {
+    series("Portfolio 1") {
+        data("Jan", 23, 1.5)
+        data("Feb", 14, 2.0)
+        data("Mar", 15, 4.0)
+    }
+    series("Portfolio 2") {
+        data("Jan", 11, 1.5)
+        data("Feb", 19, 2.0)
+        data("Mar", 27, 4.0)
+    }
+}
+```
+
+### Multiseries
+
+There is a special abstraction available to create multiple series more easily. The example above can also be expressed like this:
+
+```kotlin
+multiseries("Portfolio 1", "Portfolio 2") {
+    data(1, 23, 10)
+    data(2, 14, 5)
+    data(3, 15, 8)
+}
+```
+
+Next: [[i18n]]
