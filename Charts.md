@@ -28,17 +28,19 @@ The other charts are created in much the same way, but they support multiple ser
 ```kotlin
 barchart("Stock Monitoring, 2010", CategoryAxis(), NumberAxis()) {
     series("Portfolio 1") {
-        data("Jan", 23, 1.5)
-        data("Feb", 14, 2.0)
-        data("Mar", 15, 4.0)
+        data("Jan", 23)
+        data("Feb", 14)
+        data("Mar", 15)
     }
     series("Portfolio 2") {
-        data("Jan", 11, 1.5)
-        data("Feb", 19, 2.0)
-        data("Mar", 27, 4.0)
+        data("Jan", 11)
+        data("Feb", 19)
+        data("Mar", 27)
     }
 }
 ```
+
+**Note**: For `BubbleChart` and some other chart types, the `extraValue` parameter in the `data()` function can be utilized.
 
 ### Multiseries
 
