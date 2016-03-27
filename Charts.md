@@ -23,7 +23,7 @@ piechart("Imported Fruits") {
 
 ## XY based charts
 
-The other charts are created in much the same way, but they support multiple series. The following example illustrate usage for `BarChart`, `StackedBarChart`, `LineChart`, `AreaChart` and `BubbleChart`:
+The other charts are created in much the same way, but they support multiple series and accepts two [Axis](https://docs.oracle.com/javase/8/javafx/api/javafx/scene/chart/Axis.html) instances in the constructor. The following example illustrate usage for `BarChart`, `StackedBarChart`, `LineChart`, `AreaChart` and `BubbleChart`:
 
 ```kotlin
 barchart("Stock Monitoring, 2010", CategoryAxis(), NumberAxis()) {
