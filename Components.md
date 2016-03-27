@@ -47,8 +47,7 @@ Instead of building your UI in Kotlin directly, you can also pull in the root no
 ```kotlin
 class HelloWorld : View() {
     override val root: HBox by fxml()
-
-    @FXML lateinit var myLabel: Label
+    val myLabel: Label by fxid()
 
     init {
         myLabel.text = "Hello world"
@@ -56,9 +55,11 @@ class HelloWorld : View() {
 
 }
 ```
-> The view is loaded from *FXML* and the Label is injected with the *@FXML* annotation.
+> The view is loaded from *FXML* and the Label is injected with the `fxid()` delegate.
 
-You can alternatively place the FXML anywhere you like and specify it's location:
+It is also possible to use the *@FXML* annotation, but it is not a best practice. If you want to use  it, the syntax would be `@FXML lateinit var label: Label`. It is more verbose, and you get a `var` instead of a `val`, so use the `fxid()` delegate unless you have a very good reason to avoid it.
+
+You can override the default and place the FXML anywhere you like and specify it's location:
 
 ```kotlin
 override val root: HBox by fxml("my/view.fxml")
