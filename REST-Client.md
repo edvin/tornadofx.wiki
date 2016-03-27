@@ -140,4 +140,4 @@ Tornado FX comes with a HTTP ProgressIndicator View. This view can be embedded i
 toolbar.add(RestProgressBar::class)
 ```
 
-Next: [[i18n]]
+Next: [[Charts]]
