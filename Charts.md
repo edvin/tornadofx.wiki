@@ -48,9 +48,9 @@ There is a special abstraction available to create multiple series more easily. 
 
 ```kotlin
 multiseries("Portfolio 1", "Portfolio 2") {
-    data(1, 23, 10)
-    data(2, 14, 5)
-    data(3, 15, 8)
+    data("Jan", 23, 10)
+    data("Feb", 14, 5)
+    data("Mar", 15, 8)
 }
 ```
 
