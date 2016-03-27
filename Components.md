@@ -59,7 +59,9 @@ class HelloWorld : View() {
 
 It is also possible to use the *@FXML* annotation, but it is not a best practice. If you want to use  it, the syntax would be `@FXML lateinit var label: Label`. It is more verbose, and you get a `var` instead of a `val`, so use the `fxid()` delegate unless you have a very good reason to avoid it.
 
-You can override the default and place the FXML anywhere you like and specify it's location:
+### Alternative view location
+
+You can override the default convention and place the FXML anywhere you like by specifying it's location:
 
 ```kotlin
 override val root: HBox by fxml("my/view.fxml")
