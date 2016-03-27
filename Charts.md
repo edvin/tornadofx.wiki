@@ -21,7 +21,7 @@ piechart("Imported Fruits") {
 
 ![](https://docs.oracle.com/javase/8/javafx/user-interface-tutorial/img/pie-fruits.png)
 
-## XYChart
+## XY based charts
 
 The other charts are created in much the same way, but they support multiple series. The following example illustrate usage for `BarChart`, `StackedBarChart`, `LineChart`, `AreaChart` and `BubbleChart`:
 
