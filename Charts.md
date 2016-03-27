@@ -65,9 +65,7 @@ val data = mapOf(
     "Apples" to 30.0
 )
 
-piechart(title) {
-    data(data)
-}
+piechart(title) { data(data) }
 ```
 
 Next: [[i18n]]
