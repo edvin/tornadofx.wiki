@@ -52,4 +52,22 @@ multiseries("Portfolio 1", "Portfolio 2") {
 }
 ```
 
+### Map based datasource
+
+If your chart data is in a `Map` they can be added to a chart directly:
+
+```kotlin
+val data = mapOf(
+    "Grapefruit" to 12.0,
+    "Oranges" to 25.0,
+    "Plums" to 10.0,
+    "Pears" to 22.0,
+    "Apples" to 30.0
+)
+
+piechart(title) {
+    data(data)
+}
+```
+
 Next: [[i18n]]
