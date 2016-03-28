@@ -61,7 +61,7 @@ The `MultiSeries` object is returned so you can add more data at a later time. I
 If your chart data is in a `Map` they can be added to a chart directly:
 
 ```kotlin
-val data = mapOf(
+val fruits = mapOf(
     "Grapefruit" to 12.0,
     "Oranges" to 25.0,
     "Plums" to 10.0,
@@ -69,7 +69,7 @@ val data = mapOf(
     "Apples" to 30.0
 )
 
-piechart(title) { data(data) }
+piechart(title) { data(fruits) }
 ```
 
 Next: [[i18n]]
