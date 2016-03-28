@@ -54,6 +54,8 @@ multiseries("Portfolio 1", "Portfolio 2") {
 }
 ```
 
+The `MultiSeries` object is returned so you can add more data at a later time. It also exposes a list of the underlying `Series` for further manipulation if needed.
+
 ### Map based datasource
 
 If your chart data is in a `Map` they can be added to a chart directly:
