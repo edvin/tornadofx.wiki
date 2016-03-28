@@ -40,6 +40,8 @@ barchart("Stock Monitoring, 2010", CategoryAxis(), NumberAxis()) {
 }
 ```
 
+![](http://i.imgur.com/sKlTVps.png?1)
+
 **Note**: For `BubbleChart` and some other chart types, the `extraValue` parameter in the `data()` function can be utilized.
 
 ### Multiseries
