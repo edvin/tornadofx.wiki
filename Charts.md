@@ -6,7 +6,7 @@ Use the chart builders to easily and expressively create impressive charts.
 
 ## PieChart
 
-Although the PieChart uses a different data type than the rest of the XY based charts, the TornadoFX provides a uniform interface to create them.
+Although the PieChart uses a different data type than the rest of the XY based charts, TornadoFX provides a uniform interface to create them.
 
 ```kotlin
 piechart("Imported Fruits") {
