@@ -18,7 +18,7 @@ val myController: MyController by inject()
 
 ## Third party injection frameworks
 
-TornadoFX makes it easy to inject resources from a third party dependency injection framework, like for example Guice or Spring. All you have to do is implement the very simple `DIContainer` interface when you start your application. Let's say you have a Guice module configured with a fictive `HelloService`. Start Guice when your app starts and register the module with TornadoFX:
+TornadoFX makes it easy to inject resources from a third party dependency injection framework, like for example Guice or Spring. All you have to do is implement the very simple `DIContainer` interface when you start your application. Let's say you have a Guice module configured with a fictive `HelloService`. Start Guice in the `init` block of your `App` class and register the module with TornadoFX:
 
 ```kotlin
 val guice = Guice.createInjector(MyModule())
