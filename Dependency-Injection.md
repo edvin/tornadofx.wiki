@@ -16,4 +16,28 @@ If you want to declare the controller referance as a field member however, you s
 val myController: MyController by inject()
 ```
 
+## Third party injection frameworks
+
+TornadoFX makes it easy to inject resources from a third party dependency injection framework, like for example Guice or Spring. All you have to do is implement the very simple `DIContainer` interface when you start your application. Let's say you have a Guice module configured with a fictive `HelloService`. Start Guice when your app starts and register the module with TornadoFX:
+
+```kotlin
+val guice = Guice.createInjector(MyModule())
+
+FX.dicontainer = object : DIContainer {
+    override fun <T : Any> getInstance(type: KClass<T>) 
+        = guice.getInstance(type.java)
+}
+```
+> The DIContainer implementation is configured to delegate lookups to `guice.getInstance`
+
+To inject the `HelloService` configured in `MyModule`, use the `di` delegate instead of the `inject` delegate:
+
+```kotlin
+val MyView : View() {
+    val helloService: HelloService by di()
+}
+```
+
+The `di` delegate accepts any bean type, while `inject` will only allow beans of type `Injectable`, which includes TornadoFX's `View` and `Controller`. This keeps a clean separation between your UI beans and any beans configured in the external dependency injection framework.
+
 Next: [[Config]]
