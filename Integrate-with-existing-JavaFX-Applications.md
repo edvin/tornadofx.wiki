@@ -6,7 +6,7 @@ TornadoFX can happily coexist with an existing Application written in either Kot
 
 **Note**: This feature becomes available in the upcoming 1.4.3 Release
 
-To make TornadoFX aware of your application, perform a call to `registerApplication` in your `Application` class's `start()` method:
+To make TornadoFX aware of your application, perform a call to `registerApplication` in your `Application` class `start()` method:
 
 ```java
 public class LegacyApp extends Application {
