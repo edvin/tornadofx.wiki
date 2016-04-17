@@ -10,7 +10,7 @@ To make TornadoFX aware of your application, perform a call to `registerApplicat
 public class LegacyApp extends Application {
     public void start(Stage primaryStage) throws Exception {
         // Register JavaFX app with the TornadoFX runtime
-        FX.Companion.registerApplication(this, primaryStage);
+        FX.registerApplication(this, primaryStage);
         
         // Create the GUI like you always did        
         ...
@@ -18,8 +18,6 @@ public class LegacyApp extends Application {
 }
 ```
 > Existing JavaFX Application written in Java
-
-If your existing application was written in Kotlin, change `FX.Companion.registerApplication` to `FX.registerApplication`.
 
 ### Accessing TornadoFX Views from plain old JavaFX
 
@@ -41,7 +39,7 @@ public class MyView extends View {
 BorderPane root = new BorderPane();
 
 // Lookup a TornadoFX view and set it's root as the center node
-HBox fxView = FX.Companion.find(MyView.class).getRoot();
+HBox fxView = FX.find(MyView.class).getRoot();
 root.setCenter(fxView);
 ```
 
@@ -49,6 +47,6 @@ The same mechanics can be used to access TornadoFX Controllers. For Fragments, s
 
 ### Integrate with existing Dependency Injection frameworks
 
-You can access your existing beans exposed via any dependency injection framework by implementing a SAM class called `DIContainer` and registering it via `FX.Companion.setDicontainer()` or simply `FX.dicontainer` if your existing app is written in Kotlin. More information on the next page.
+You can access your existing beans exposed via any dependency injection framework by implementing a SAM class called `DIContainer` and registering it via `FX.setDicontainer()`. More information on the next page.
 
 Next: [[Dependency Injection]]
