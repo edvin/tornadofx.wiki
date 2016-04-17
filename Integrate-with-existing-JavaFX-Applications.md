@@ -22,7 +22,7 @@ public class LegacyApp extends Application {
 
 Let's say you have created your first TornadoFX View and would like to integrate the root node of that `View` into a plain JavaFX view. You could actually just instantiate the View and put the root Node wherever you like, but since `View` is a singleton, you want to make sure you only ever instantiate a single instance. For this, you can use the `FX.find` function.
 
-First let's create a simple TornadoFX View, and this time let's write it in plain Java instead of Kotlin :)
+First let's create a simple TornadoFX View, and this time let's write it in plain Java instead of Kotlin. We don't expect that people will write TornadoFX apps in Java, but it is indeed possible :)
 
 ```java
 public class MyView extends View {
