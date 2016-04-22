@@ -56,4 +56,23 @@ The application will look like this:
 
 ![](http://i.imgur.com/vpUFCo9.png)
 
+The CSS can be printed using `println(stylesheet)` and looks like this:
+
+```css
+.box {
+    -fx-padding: 10px 10px 10px 10px;
+    -fx-spacing: 10px;
+}
+.label {
+    -fx-font-size: 56px;
+    -fx-padding: 5px 10px 5px 10px;
+    -fx-max-width: infinity;
+}
+.label.bob, .label.alice {
+    -fx-border-color: rgba(255, 165, 0, 1) rgba(255, 165, 0, 1) rgba(255, 165, 0, 1) rgba(255, 165, 0, 1);
+    -fx-border-style: segments(25.0 5.0) inside line-join miter 10.0 line-cap butt;
+    -fx-border-width: 5px 5px 5px 5px;
+}
+```
+
 Next: [[Async Task Execution]]
