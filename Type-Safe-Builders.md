@@ -160,8 +160,7 @@ class MyView : View() {
 
     init {
         with(root) {
-            tableview<Person> {
-                items = persons
+            tableview(persons) {
                 column("ID",Person::id)
                 column("Name", Person::name)
                 column("Birthday", Person::birthday)
