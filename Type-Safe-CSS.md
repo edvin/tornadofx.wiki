@@ -52,6 +52,10 @@ class MyApp : App() {
 
 ### Modifier selections (`+s`)
 
+### Manipulating classes on your nodes
+
+Describe `addClass`, `hasClass`, `toggleClass`.
+
 ### Special support for SingleViewApp
 
 For small/demo applications, you can define and apply a stylesheet directly inside the app class:
