@@ -14,9 +14,11 @@ class MyStyles : Stylesheet() {
         val label by cssclass()
         val bob by cssclass()
         val alice by cssclass()
+        val hover by csspseudoclass()
 
         // Define our colors
         val dangerColor = c("#a94442")
+        val hoverColor = c("#d49942")
     }
 
     init {
@@ -34,6 +36,9 @@ class MyStyles : Stylesheet() {
                 borderColor = box(dangerColor)
                 borderStyle = BorderStrokeStyle(StrokeType.INSIDE, StrokeLineJoin.MITER, StrokeLineCap.BUTT, 10.0, 0.0, listOf(25.0, 5.0))
                 borderWidth = box(5.px)
+                +s(hover) {
+                    backgroundColor = hoverColor
+                }
             }
         }
     }
