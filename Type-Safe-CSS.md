@@ -36,6 +36,7 @@ class MyStyles : Stylesheet() {
                 borderColor = box(dangerColor)
                 borderStyle = BorderStrokeStyle(StrokeType.INSIDE, StrokeLineJoin.MITER, StrokeLineCap.BUTT, 10.0, 0.0, listOf(25.0, 5.0))
                 borderWidth = box(5.px)
+
                 +s(hover) {
                     backgroundColor = hoverColor
                 }
