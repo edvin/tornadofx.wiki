@@ -48,6 +48,10 @@ class MyApp : App() {
 
 Remember to explain that colors should be defined in the companion object of your stylesheet, so you can change them in one place instead of littering color declarations in the stylesheet itself. Eg. `val dangerColor = c("#a94442")`.
 
+### Dimensions
+
+Some sort of explanation that all measurements are type safe as well using units. (There is support for linear units (px, %, mm, pt, em, etc.), angular units (deg, rad, grad, and turn), and temporal units (s, ms)).
+
 ### Box
 
 ### Mixins
