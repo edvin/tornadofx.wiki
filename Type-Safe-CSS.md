@@ -9,19 +9,30 @@ TornadoFX sports it's own type safe DSL for generating CSS. Using it is optional
 
 ```kotlin
 class MyStyles : Stylesheet() {
+    companion object {
+        // Define our styles
+        val box by cssclass()
+        val label by cssclass()
+        val bob by cssclass()
+        val alice by cssclass()
+
+        // Define our colors
+        val dangerColor = c("orange", 0.8)
+    }
+
     init {
-        s(".box") {
+        s(box) {
             padding = box(10.px)
             spacing = 10.px
         }
 
-        s(".label") {
+        s(label) {
             fontSize = 56.px
             padding = box(5.px, 10.px)
             maxWidth = infinity
 
-            +s(".bob, .alice") {
-                borderColor = box(c("orange", 0.25))
+            +s(bob, alice) {
+                borderColor = box(dangerColor)
                 borderStyle = BorderStrokeStyle(StrokeType.INSIDE, StrokeLineJoin.MITER, StrokeLineCap.BUTT, 10.0, 0.0, listOf(25.0, 5.0))
                 borderWidth = box(5.px)
             }
@@ -70,29 +81,35 @@ For small/demo applications, you can define and apply a stylesheet directly insi
 class CssDemo : SingleViewApp("CSS Demo") {
     override val root = VBox()
 
+    companion object {
+        val box by cssclass()
+        val alice by cssclass()
+        val bob by cssclass()
+    }
+
     init {
         with(root) {
-            addClass("box")
+            addClass(box)
 
             label("Alice") {
-                addClass("alice")
+                addClass(alice)
             }
             label("Bob") {
-                addClass("bob")
+                addClass(bob)
             }
         }
         css {
-            s(".box") {
+            s(box) {
                 padding = box(10.px)
                 spacing = 10.px
             }
 
-            s(".label") {
+            s(label) {
                 fontSize = 56.px
                 padding = box(5.px, 10.px)
                 maxWidth = infinity
 
-                +s(".bob, .alice") {
+                +s(bob, alice) {
                     borderColor = box(Color.ORANGE)
                     borderStyle = BorderStrokeStyle(StrokeType.INSIDE, StrokeLineJoin.MITER, StrokeLineCap.BUTT, 10.0, 0.0, listOf(25.0, 5.0))
                     borderWidth = box(5.px)
