@@ -8,7 +8,40 @@ TornadoFX sports it's own type safe DSL for generating CSS. Using it is optional
 
 
 ```kotlin
+class MyStyles : Stylesheet() {
+    init {
+        s(".box") {
+            padding = box(10.px)
+            spacing = 10.px
+        }
 
+        s(".label") {
+            fontSize = 56.px
+            padding = box(5.px, 10.px)
+            maxWidth = infinity
+
+            +s(".bob, .alice") {
+                borderColor = box(c("orange", 0.25))
+                borderStyle = BorderStrokeStyle(StrokeType.INSIDE, StrokeLineJoin.MITER, StrokeLineCap.BUTT, 10.0, 0.0, listOf(25.0, 5.0))
+                borderWidth = box(5.px)
+            }
+        }
+    }
+}
+```
+
+## Applying the stylesheet
+
+To use a particular stylesheet, import it in the `init` block of your app class:
+
+```kotlin
+class MyApp : App() {
+    override val primaryView = MyView::class
+
+    init {
+        importStylesheet(MyStyles::class)
+    }
+}
 ```
 
 ### Defining colors
