@@ -30,7 +30,7 @@ class MyStyles : Stylesheet() {
 }
 ```
 
-## Applying the stylesheet
+## Importing the stylesheet
 
 To use a particular stylesheet, import it in the `init` block of your app class:
 
