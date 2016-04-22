@@ -68,6 +68,8 @@ Describe `addClass`, `hasClass`, `toggleClass` both with strings and CSSClasses.
 
 The `Stylesheet` class defines constants for all pseudo classes and node classes used in all the default JavaFX components, to there is no need to define classes like `hover`, `label`, `button` and `listView`.
 
+You can also define `#id` with the `cssid` delegate and ':pseudoclasses` with the `csspseudoclass` delegate.
+ 
 ### Defining colors
 
 Remember to explain that colors should be defined in the companion object of your stylesheet, so you can change them in one place instead of littering color declarations in the stylesheet itself. Eg. `val dangerColor = c("#a94442")`.
