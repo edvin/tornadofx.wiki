@@ -50,7 +50,7 @@ Remember to explain that colors should be defined in the companion object of you
 
 ### Dimensions
 
-Some sort of explanation that all measurements are type safe as well using units. (There is support for linear units (px, %, mm, pt, em, etc.), angular units (deg, rad, grad, and turn), and temporal units (s, ms)).
+Some sort of explanation that all measurements are type safe as well using units. (There is support for linear units (px, %, mm, pt, em, infinity, etc.), angular units (deg, rad, grad, and turn), and temporal units (s, ms)).
 
 ### Box
 
