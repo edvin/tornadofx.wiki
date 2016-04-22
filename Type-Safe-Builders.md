@@ -126,12 +126,11 @@ class MyView : View() {
 
     init {
         with(root) {
-            tableview<Person> {
-                items = persons
-                column("ID",Person::id)
+            tableview(persons) {
+                column("ID", Person::id)
                 column("Name", Person::name)
                 column("Birthday", Person::birthday)
-                column("Age",Person::age)
+                column("Age", Person::age)
             }
         }
     }
