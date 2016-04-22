@@ -2,7 +2,7 @@
 
 # Type Safe CSS
 
-TornadoFX sports it's own type safe DSL for generating CSS. Using it is optional, you can always write your stylesheets manually, but you'll find there are many advantages to using the DSL. A couple of them are discoverability and getting the syntax right the first time.
+TornadoFX sports it's own type safe DSL for generating CSS. Using it is optional, you can always write your stylesheets manually, but you'll find there are many advantages to using the DSL. A couple of them are discoverability and getting the syntax right the first time. Others are support for `mixins` and the ability to generate CSS with code, even based on for example state in your app.
 
 ### Defining a style sheet
 
@@ -10,6 +10,14 @@ TornadoFX sports it's own type safe DSL for generating CSS. Using it is optional
 ```kotlin
 
 ```
+
+### Defining colors
+
+### Box
+
+### Mixins
+
+### Modifier selections (`+s`)
 
 ### Special support for SingleViewApp
 
