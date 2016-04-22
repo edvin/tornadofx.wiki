@@ -16,7 +16,7 @@ class MyStyles : Stylesheet() {
         val alice by cssclass()
 
         // Define our colors
-        val dangerColor = c("orange", 0.8)
+        val dangerColor = c("#a94442")
     }
 
     init {
