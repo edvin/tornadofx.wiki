@@ -72,7 +72,7 @@ You can also define `#id` with the `cssid` delegate and ':pseudoclasses` with th
  
 ### Defining colors
 
-Remember to explain that colors should be defined in the companion object of your stylesheet, so you can change them in one place instead of littering color declarations in the stylesheet itself. Eg. `val dangerColor = c("#a94442")`.
+Colors are defined in the companion object of your stylesheet. All colors are of type `Paint` but there are convenience functions to create colors from strings eg. `c("#a94442")`.
 
 ### Dimensions
 
