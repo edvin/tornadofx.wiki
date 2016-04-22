@@ -11,7 +11,6 @@ class MyStyles : Stylesheet() {
     companion object {
         // Define our styles
         val box by cssclass()
-        val label by cssclass()
         val bob by cssclass()
         val alice by cssclass()
         val hover by csspseudoclass()
@@ -65,6 +64,10 @@ class MyApp : App() {
 You can choose to use the type safe selectors shown above, or use strings, both for defining selectors and adding classes to nodes. It is a best pratice to use type safe selectors everywhere, so that you can track where/if your css is defined and applied.
 
 Describe `addClass`, `hasClass`, `toggleClass` both with strings and CSSClasses.
+
+### Default style classes
+
+The `Stylesheet` class defines constants for all pseudo classes and node classes used in all the default JavaFX components, to there is no need to define classes like `hover`, `label`, `button` and `listView`.
 
 ### Defining colors
 
