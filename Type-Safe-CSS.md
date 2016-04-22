@@ -6,7 +6,6 @@ TornadoFX sports it's own type safe DSL for generating CSS. Using it is optional
 
 ### Defining a style sheet
 
-
 ```kotlin
 class MyStyles : Stylesheet() {
     companion object {
@@ -55,6 +54,12 @@ class MyApp : App() {
 }
 ```
 
+### Applying style classes to components
+
+You can choose to use the type safe selectors shown above, or use strings, both for defining selectors and adding classes to nodes. It is a best pratice to use type safe selectors everywhere, so that you can track where/if your css is defined and applied.
+
+Describe `addClass`, `hasClass`, `toggleClass` both with strings and CSSClasses.
+
 ### Defining colors
 
 Remember to explain that colors should be defined in the companion object of your stylesheet, so you can change them in one place instead of littering color declarations in the stylesheet itself. Eg. `val dangerColor = c("#a94442")`.
@@ -68,10 +73,6 @@ Some sort of explanation that all measurements are type safe as well using units
 ### Mixins
 
 ### Modifier selections (`+s`)
-
-### Manipulating classes on your nodes
-
-Describe `addClass`, `hasClass`, `toggleClass`.
 
 ### Special support for SingleViewApp
 
