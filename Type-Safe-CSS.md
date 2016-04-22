@@ -13,7 +13,6 @@ class MyStyles : Stylesheet() {
         val box by cssclass()
         val bob by cssclass()
         val alice by cssclass()
-        val hover by csspseudoclass()
 
         // Define our colors
         val dangerColor = c("#a94442")
