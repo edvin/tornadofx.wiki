@@ -7,7 +7,7 @@ TornadoFX has a type safe DSL for generating CSS, including type safe selector d
 ### Defining a style sheet
 
 ```kotlin
-class MyStyles : Stylesheet() {
+class Styles : Stylesheet() {
     companion object {
         // Define our styles
         val box by cssclass()
@@ -53,7 +53,7 @@ class MyApp : App() {
     override val primaryView = MyView::class
 
     init {
-        importStylesheet(MyStyles::class)
+        importStylesheet(Styles::class)
     }
 }
 ```
