@@ -63,7 +63,7 @@ class MyApp : App() {
 
 You can choose to use the type safe selectors shown above, or use strings, both for defining selectors and adding classes to nodes. It is a best pratice to use type safe selectors everywhere, so that you can track where/if your css is defined and applied.
 
-Describe `addClass`, `hasClass`, `toggleClass` both with strings and CSSClasses.
+Describe `addClass`, `hasClass`, `toggleClass`.
 
 It is also possible to manipulate classes of multiple components at once. Any List<Node> can be manipulated by `addClass`, `removeClass` and `toggleClass`. Example:
 
