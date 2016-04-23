@@ -46,7 +46,7 @@ class Styles : Stylesheet() {
 
 ## Importing the stylesheet
 
-To use a particular stylesheet, import it in the `init` block of your app class:
+To use a particular stylesheet, import it in the `init` block of your app class. Optionally, tell TornadoFX to reload your stylesheet whenever the app gets focus, so you can make hot changes and recompile without restarting your app.
 
 ```kotlin
 class MyApp : App() {
@@ -54,6 +54,7 @@ class MyApp : App() {
 
     init {
         importStylesheet(Styles::class)
+        reloadStylesheetsOnFocus()
     }
 }
 ```
