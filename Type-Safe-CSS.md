@@ -1,8 +1,8 @@
 > [Wiki](Home) ▸ [[Documentation]] ▸ **Type Safe CSS**
 
-# Type Safe CSS
+# Type-Safe CSS
 
-TornadoFX has a type safe DSL for generating CSS, including type safe selector declarations. Using it is optional, you can always write your stylesheets manually, but you'll find there are many advantages to using the DSL. A couple of them are discoverability, powerful refactoring capabilities and getting the syntax right the first time. Others are support for `mixins` and the ability to generate CSS with code, even based on for example state or configuration in your app.
+TornadoFX has a type safe DSL for generating CSS, including type safe selector declarations. You can always write your stylesheets manually, but you'll find there are many advantages to using the DSL. It is discoverable, easy to refactor, and is intuitive to use. There is also support for `mixins` and the ability to generate CSS with code, even CSS based on state or configuration within your app.
 
 ### Defining a style sheet
 
