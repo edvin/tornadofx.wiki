@@ -175,6 +175,6 @@ val wrapper = root.select(wrapper)
 val hboxes = root.selectAll(hbox)
 ```
 
-Remember that the `hbox` class is not added to HBoxes by default, so you would have to add it manually.
+Remember that the `hbox` class is not added to HBoxes by default, so you would have to add it yourself for the above `selectAll` statement to work.
 
 Next: [[Async Task Execution]]
