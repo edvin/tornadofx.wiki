@@ -96,11 +96,17 @@ You can also define `#id` with the `cssid` delegate and ':pseudoclasses` with th
  
 ### Defining colors
 
-Colors are defined in the companion object of your stylesheet. All colors are of type `Paint` but there are convenience functions to create colors from strings eg. `c("#a94442")`.
+Colors are defined in the companion object of your stylesheet. All colors are of type `Paint` but there are convenience functions to create colors from strings eg. `c("#a94442")` or with opacity `c("green", 0.25).
 
 ### Dimensions
 
-Some sort of explanation that all measurements are type safe as well using units. (There is support for linear units (px, %, mm, pt, em, infinity, etc.), angular units (deg, rad, grad, and turn), and temporal units (s, ms)).
+All measurements are type safe as well using units. (There is support for linear units (px, %, mm, pt, em, infinity, etc.), angular units (deg, rad, grad, and turn), and temporal units (s, ms)). Simply prepend the wanted unit to any number to convert it to the internal representation:
+
+```kotlin
+s(label) {
+    minWidth = 100.px    
+}
+```
 
 ### Box
 
