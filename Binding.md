@@ -49,7 +49,7 @@ checkbox.bind(chosen)
 
 ## Conversion
 
-You can add a converter to the binding as well:
+Whenever possible, conversion is performed automatically by inspecting the given property type and compare it to the value type of the component. If a converter can be found, it is automatically applied. You can of course override the converter as well:
 
 ```kotlin
 // Bind age to textfield, custom converter
