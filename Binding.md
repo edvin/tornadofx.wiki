@@ -2,7 +2,7 @@
 
 ## Binding UI controls to JavaFX Properties
 
-Most JavaFX UI Controls have one property that represents the value of the component. The syntax for binding is a bit verbose, so TornadoFX provides a means to reduce the binding boilerplate considerably.
+Most JavaFX UI Controls have one property that represents the value of the component. The syntax for binding is a bit verbose, so TornadoFX provides a means to reduce the binding boilerplate.
 
 Consider this example, which uses plain JavaFX binding with no help from TornadoFX:
 
