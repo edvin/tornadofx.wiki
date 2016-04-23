@@ -20,7 +20,7 @@ textfield.textProperty().bind(name)
 textfield.textProperty().bindBidirectional(age, NumberStringConverter())
 ```
 
-Now let's use the extensions TornadoFX provides to bind the property that represents the value in the ui control to our model's property:
+Now let's use the extensions TornadoFX provides to express the same:
 
 ```kotlin
 // Bind name readwrite to textfield
