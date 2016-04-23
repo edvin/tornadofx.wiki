@@ -69,7 +69,7 @@ It is also possible to manipulate classes of multiple components at once. Any Li
 
 ```kotlin
 hbox {
-    // Build a very compicated UI here
+    // Build a very complicated UI here
 
     // Apply the class 'wrapper' to all children of type HBox
     children.filter { it is HBox }.addClass(wrapper)
