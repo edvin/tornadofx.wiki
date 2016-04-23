@@ -65,6 +65,17 @@ You can choose to use the type safe selectors shown above, or use strings, both 
 
 Describe `addClass`, `hasClass`, `toggleClass` both with strings and CSSClasses.
 
+It is also possible to manipulate classes of multiple components at once. Any List<Node> can be manipulated by `addClass`, `removeClass` and `toggleClass`. Example:
+
+```kotlin
+hbox {
+    // Build a very compicated UI here
+
+    // Apply the class 'wrapper' to all children of type HBox
+    children.filter { it is HBox }.addClass(wrapper)
+}
+```
+
 ### Default style classes
 
 The `Stylesheet` class defines constants for all pseudo classes and node classes used in all the default JavaFX components, to there is no need to define classes like `hover`, `label`, `button` and `listView`.
@@ -154,5 +165,16 @@ The CSS can be printed using `println(stylesheet)` and looks like this:
     -fx-border-width: 5px 5px 5px 5px;
 }
 ```
+
+### Selecting nodes with type safety
+
+When you have applied your style classes to your nodes, you can use `select` and `selectAll` to retrieve the nodes based on their classes:
+
+```kotlin
+val wrapper = root.select(wrapper)
+val hboxes = root.selectAll(hbox)
+```
+
+Remember that the `hbox` class is not added to HBoxes by default, so you would have to add it manually.
 
 Next: [[Async Task Execution]]
