@@ -59,6 +59,8 @@ class MyApp : App() {
 }
 ```
 
+Note that if you use the reload function, you can add `println(this)` to the bottom of your stylesheet you output the rendered stylesheet every time it changes.
+
 ### Applying style classes to components
 
 You can choose to use the type safe selectors shown above, or use strings, both for defining selectors and adding classes to nodes. It is a best pratice to use type safe selectors everywhere, so that you can track where/if your css is defined and applied.
