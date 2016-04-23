@@ -87,7 +87,7 @@ Some sort of explanation that all measurements are type safe as well using units
 
 ### Special support for SingleViewApp
 
-For small/demo applications, you can define and apply a stylesheet directly inside the app class:
+For small/demo applications, you can define and apply a stylesheet directly inside the app class. Note that the automatic reload function is not compatible with inline stylesheets.
 
 ```kotlin
 class CssDemo : SingleViewApp("CSS Demo") {
