@@ -10,7 +10,7 @@ TornadoFX has a type safe DSL for generating CSS, including type safe selector d
 class Styles : Stylesheet() {
     companion object {
         // Define our styles
-        val box by cssclass()
+        val wrapper by cssclass()
         val bob by cssclass()
         val alice by cssclass()
 
@@ -20,7 +20,7 @@ class Styles : Stylesheet() {
     }
 
     init {
-        s(box) {
+        s(wrapper) {
             padding = box(10.px)
             spacing = 10.px
         }
@@ -93,14 +93,14 @@ class CssDemo : SingleViewApp("CSS Demo") {
     override val root = VBox()
 
     companion object {
-        val box by cssclass()
+        val wrapper by cssclass()
         val alice by cssclass()
         val bob by cssclass()
     }
 
     init {
         with(root) {
-            addClass(box)
+            addClass(wrapper)
 
             label("Alice") {
                 addClass(alice)
@@ -110,7 +110,7 @@ class CssDemo : SingleViewApp("CSS Demo") {
             }
         }
         css {
-            s(box) {
+            s(wrapper) {
                 padding = box(10.px)
                 spacing = 10.px
             }
