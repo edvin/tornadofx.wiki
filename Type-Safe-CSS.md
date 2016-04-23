@@ -110,7 +110,36 @@ s(label) {
 
 ### Box
 
+Some properties require you to supply values for `top`, `right`, `bottom` and `left` in one go. The `box` function helps you with this:
+
+```kotlin
+s(label) {
+    padding = box(10.px) // all dimensions have the same value
+    padding = box(10.px, 20.px) // vertical = 10, horizontal = 20
+    padding = box(10.px, 20.px, 7.px, 14.px) // top, right, bottom, left with individual values
+}
+```
+
 ### Mixins
+
+A mixin defines common properties that can be applied to multiple selectors. Let's imagine that you're creating a flat design for your UI, so you define a mixin and then apply it to your control selectors:
+
+```kotlin
+val flat = mixin {
+    backgroundInsets = box(0.px)
+    borderColor = box(Color.DARKGRAY)
+}
+
+s(button, textInput) {
+    +flat
+    fontWeight = FontWeight.BOLD
+}
+
+s(passwordField) {
+    +flat
+    backgroundColor = Color.RED
+}
+```
 
 ### Modifier selections (`+s`)
 
