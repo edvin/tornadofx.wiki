@@ -6,6 +6,8 @@ TornadoFX has a type safe DSL for generating CSS, including type safe selector d
 
 ### Defining a style sheet
 
+A stylesheet is defined by implementing the `Stylesheet` interface and adding selectors in the `init` function. It's a best practice to define styles and colors in the companion object of the stylesheet and then reference these constants in the stylesheet and in the view to add classes to nodes.
+
 ```kotlin
 class Styles : Stylesheet() {
     companion object {
@@ -13,6 +15,7 @@ class Styles : Stylesheet() {
         val wrapper by cssclass()
         val bob by cssclass()
         val alice by cssclass()
+        val priceTable by cssclass()
 
         // Define our colors
         val dangerColor = c("#a94442")
@@ -59,13 +62,20 @@ class MyApp : App() {
 }
 ```
 
-Note that if you use the reload function, you can add `println(this)` to the bottom of your stylesheet you output the rendered stylesheet every time it changes.
+Note that if you use the reload function, you can add `println(this)` to the bottom of your stylesheet you output the rendered stylesheet every time it changes. You'll notice that `camelCased` selectors are converted to `camel-cased` names.
 
 ### Applying style classes to components
 
-You can choose to use the type safe selectors shown above, or use strings, both for defining selectors and adding classes to nodes. It is a best pratice to use type safe selectors everywhere, so that you can track where/if your css is defined and applied.
+You can choose to use the type safe selectors shown above, or use strings, both for defining selectors and adding classes to nodes. It is a best practice to use type safe selectors everywhere, so that you can track where/if your css is defined and applied.
 
-Describe `addClass`, `hasClass`, `toggleClass`.
+To add a class to a node, you first define the class in your stylesheet (see above) and then add the class to your node:
+
+```kotlin
+val list = ListView<String>()
+list.addClass(Styles.priceTable)
+```
+
+The other functions `removeClass`, `hasClass`, `toggleClass` should be self explanatory.
 
 It is also possible to manipulate classes of multiple components at once. Any List<Node> can be manipulated by `addClass`, `removeClass` and `toggleClass`. Example:
 
