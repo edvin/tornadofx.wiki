@@ -8,6 +8,7 @@ These pages aim to tell you all you need to know to be productive with Tornado F
 * [[Config]] - Support for arbitrary per-component configuration settings
 * [[Resources]] - Easy access to application resources
 * [[Properties]] - JavaFX Properties enhancements
+* [[Binding]] - Binding UI controls to JavaFX Properties
 * [[Logging]] - Convenient logging in your apps
 * [[Type Safe Builders]] - Generate a Java FX object graph with builders
 * [[Type Safe CSS]] - Generate a CSS Stylesheet with builders
