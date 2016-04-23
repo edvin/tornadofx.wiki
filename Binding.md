@@ -33,7 +33,7 @@ textfield.bind(name, true)
 textfield.bind(age)
 ```
 
-As you can see, `bind` means `bindBidirectional`, which is the opposite of what JavaFX does by default. This might seem strange, but the value property for a UI component is bound read write much more often than every other property on a component, so it reduces noise. To bind unidirectional, add `readonly = true` or simply `true` as the second parameter.
+As you can see, `bind` means `bindBidirectional`, which is the opposite of what JavaFX does by default. This might seem strange, but the value property for a UI component is bound read write much more often than every other property on a component, so it reduces noise. To bind unidirectionally, add `readonly = true` or simply `true` as the second parameter.
 
 You no longer need to keep track of what property inside the control is representing the value. Consider CheckBox:
 
