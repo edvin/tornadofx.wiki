@@ -143,77 +143,29 @@ s(passwordField) {
 
 ### Modifier selections (`+s`)
 
-### Special support for SingleViewApp
-
-For small/demo applications, you can define and apply a stylesheet directly inside the app class. Note that the automatic reload function is not compatible with inline stylesheets.
+Similar to `&` in *SCSS*, TornadoFX stylesheets supports modifier selections by appending `+` to the selector statement.
 
 ```kotlin
-class CssDemo : SingleViewApp("CSS Demo") {
-    override val root = VBox()
-
-    companion object {
-        val wrapper by cssclass()
-        val alice by cssclass()
-        val bob by cssclass()
-    }
-
-    init {
-        with(root) {
-            addClass(wrapper)
-
-            label("Alice") {
-                addClass(alice)
-            }
-            label("Bob") {
-                addClass(bob)
-            }
-        }
-        css {
-            s(wrapper) {
-                padding = box(10.px)
-                spacing = 10.px
-            }
-
-            s(label) {
-                fontSize = 56.px
-                padding = box(5.px, 10.px)
-                maxWidth = infinity
-
-                +s(bob, alice) {
-                    borderColor = box(Color.ORANGE)
-                    borderStyle = BorderStrokeStyle(StrokeType.INSIDE, StrokeLineJoin.MITER, StrokeLineCap.BUTT, 10.0, 0.0, listOf(25.0, 5.0))
-                    borderWidth = box(5.px)
-                }
-            }
-        }
+s(button, label) {
+    textFill = Color.GREEN
+    +s(hover) {
+        fontWeight = FontWeight.BOLD
     }
 }
 ```
 
-The application will look like this:
-
-![](http://i.imgur.com/vpUFCo9.png)
-
-The CSS can be printed using `println(stylesheet)` and looks like this:
+The rendered stylesheet will contain:
 
 ```css
-.box {
-    -fx-padding: 10px 10px 10px 10px;
-    -fx-spacing: 10px;
+.button, .label {
+    -fx-text-fill: rgba(0, 128, 0, 1);
 }
-.label {
-    -fx-font-size: 56px;
-    -fx-padding: 5px 10px 5px 10px;
-    -fx-max-width: infinity;
-}
-.label.bob, .label.alice {
-    -fx-border-color: rgba(255, 165, 0, 1) rgba(255, 165, 0, 1) rgba(255, 165, 0, 1) rgba(255, 165, 0, 1);
-    -fx-border-style: segments(25.0 5.0) inside line-join miter 10.0 line-cap butt;
-    -fx-border-width: 5px 5px 5px 5px;
+.button:hover, .label:hover {
+    -fx-font-weight: 700;
 }
 ```
 
-### Selecting nodes with type safety
+### Selecting nodes in a type safe way
 
 When you have applied your style classes to your nodes, you can use `select` and `selectAll` to retrieve the nodes based on their classes:
 
