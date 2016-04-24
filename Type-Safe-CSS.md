@@ -92,7 +92,7 @@ class MyView: View() {
 
 ![](http://i.imgur.com/LE4J3iF.png)
 
-The other functions `removeClass()` and `hasClass()` do just that. `removeClass()` removes a specified class from a `Node` and `hasClass()` returns a boolean indicating if a class is applied to that `Node`. The `toggleClass()` will automatically add and remove that class based on a boolean condition. 
+The other functions `removeClass()` and `hasClass()` do just that. `removeClass()` removes a specified class from a `Node` and `hasClass()` returns a boolean indicating if a class is applied to that `Node`. The `toggleClass()` will add or remove that class based on a boolean condition. 
 
 Just like normal CSS, attributes will cascade down and be added or overridden as defined by specific scope. For example, we can override `alice` to use a blue box color on hover and underline the text.
 
