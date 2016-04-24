@@ -15,7 +15,6 @@ class Styles : Stylesheet() {
         val wrapper by cssclass()
         val bob by cssclass()
         val alice by cssclass()
-        val priceTable by cssclass()
 
         // Define our colors
         val dangerColor = c("#a94442")
@@ -71,13 +70,55 @@ You can choose to use the type safe selectors shown above, or use strings, both 
 To add a class to a node, you first define the class in your stylesheet (see above) and then add the class to your node:
 
 ```kotlin
-val list = ListView<String>()
-list.addClass(Styles.priceTable)
+class MyView: View() {
+    override val root = VBox()
+
+    init {
+        with(root) {
+            addClass(Styles.wrapper)
+
+            label("Alice") {
+                addClass(Styles.alice)
+            }
+            label("Bob") {
+                addClass(Styles.bob)
+            }
+        }
+    }
+}
 ```
 
-The other functions `removeClass`, `hasClass`, `toggleClass` should be self explanatory.
+**RENDERED UI:**
 
-It is also possible to manipulate classes of multiple components at once. Any List<Node> can be manipulated by `addClass`, `removeClass` and `toggleClass`. Example:
+![](http://i.imgur.com/LE4J3iF.png)
+
+The other functions `removeClass()` and `hasClass()` do just that. `removeClass()` removes a specified class from a `Node` and `hasClass()` returns a boolean indicating if a class is applied to that `Node`. The `toggleClass()` will automatically add and remove that class based on a boolean condition. 
+
+Just like normal CSS, attributes will cascade down and be added or overridden as defined by specific scope. For example, we can override `alice` to use a blue box color on hover and underline the text.
+
+```kotlin
++s(bob, alice) {
+                borderColor = box(dangerColor)
+                borderStyle = BorderStrokeStyle(StrokeType.INSIDE, StrokeLineJoin.MITER, StrokeLineCap.BUTT, 10.0, 0.0, listOf(25.0, 5.0))
+                borderWidth = box(5.px)
+
+                +s(hover) {
+                    backgroundColor = hoverColor
+                }
+            }
+            +s(alice) {
+                +s(hover) {
+                    underline = true
+                    borderColor = box(c("blue"))
+                }
+            }
+```
+
+*RENDERED UI:*
+
+![](https://i.imgur.com/duWQEKn.png)     ![](http://i.imgur.com/MS4OPDQ.png) 
+
+It is also possible to manipulate classes of multiple components at once. Any `List<Node>` can be manipulated by `addClass()`, `removeClass()` and `toggleClass()` as they are extension functions on `Iterable<Node>`. Example:
 
 ```kotlin
 hbox {
