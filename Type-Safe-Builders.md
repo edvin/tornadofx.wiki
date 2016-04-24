@@ -305,7 +305,7 @@ val persons = listOf(
 // Create Person objects for the departments with the department name as Person.name
 val departments = persons.map { it.department }.distinct().map { Person(it, "") }
 
-val view = TreeView<Person>().apply {
+val view = treeview<Person> {
     // Create root item
     root = TreeItem(Person("Departments", ""))
 
