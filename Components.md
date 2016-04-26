@@ -147,14 +147,13 @@ class LoginScreen : View() {
     override fun pack() = person
 
     override fun unpack(state: Any?) {
-        if (state is Person) {
-            person.username = state.username
-            person.password = state.password
-        }
+        state as Person
+        person.username = state.username
+        person.password = state.password
     }
 }
 ```
-
+> A View that knows how to transfer state to the new instance when it is reloaded
 # Controllers
 
 Business logic is contained in a `Controller`. All controllers are singletons, and can be injected into both other controllers and views. 
