@@ -402,7 +402,7 @@ hbox {
         prefHeight = 20.0
         prefWidth = 410.0
 
-        // Add buttons to the button list of the ButtonBar
+        // Add any children inside the lambda to the button list of the ButtonBar
         children(buttons) {
             button("Create").setOnAction { createDocument() }
             button("Cancel").setOnAction { close() }
