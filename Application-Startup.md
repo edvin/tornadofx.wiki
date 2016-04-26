@@ -38,7 +38,7 @@ You can control certain parts of the framework by adding some program parameters
 | ------------- | --------------- | ------ |
 | `--live-stylesheets`      | `reloadStylesheetsOnFocus()` | Stylesheets will be reloaded whenever the Stage gains focus. |
 | `--dump-stylesheets`      | `dumpStylesheets()` | Stylesheets will be printed to stdout when they are loaded or reloaded. |
-| `--live-views`      | `reloadViewsOnFocus()` | Views will bre reloaded whenever the Stages gains focus. State can be transferred via `ViewContainer.pack()/unpack()`. |
+| `--live-views`      | `reloadViewsOnFocus()` | Views will be reloaded whenever the Stages gains focus. State can be transferred via `ViewContainer.pack()/unpack()`. |
 | `--dev-mode`      | All of the above | Enable all the developer functions with a single parameter. |
 
 If you don't want to use the program parameters, it's a good practice to call these functions from the `init` block of your `App` class.
