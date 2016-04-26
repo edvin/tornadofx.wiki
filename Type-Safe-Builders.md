@@ -388,4 +388,41 @@ val tableview = TreeTableView<Person>().apply {
 ```
 > The `populate` function merely returns the employees of the Person that was passed in.
 
+### What if there is no builder for the control I'm adding?
+
+Some times you'll run across nodes that don't fit well with the builder concept. Builders work on subclasses of `Pane`, so unless the framework has special support for the node you're adding, you have to take a slightly different approach when adding children to the node.
+
+Consider the `ButtonBar`. It is a `Control`, but not a `Pane`, but it can contain child nodes in it's `buttons` property. To work around this, TornadoFX let's you specify the current builder scope, so you can choose where the generated children will be added. Let's first assume that TornadoFX did not have any special support for ButtonBar. We would have to work around this in the following manner:
+
+```kotlin
+hbox {
+    // Add a component without using a builder
+    this += ButtonBar().apply {
+        // Set some properties on the ButtonBar
+        prefHeight = 20.0
+        prefWidth = 410.0
+
+        // Add buttons to the button list of the ButtonBar
+        children(buttons) {
+            button("Create").setOnAction { createDocument() }
+            button("Cancel").setOnAction { close() }
+        }
+    }
+}
+```
+
+Fortunately, TornadoFX supports the `ButtonBar`, so the above example can also be written like:
+
+```kotlin
+hbox {
+    buttonbar {
+        prefHeight = 20.0
+        prefWidth = 410.0
+
+        button("Create").setOnAction { createDocument() }
+        button("Cancel").setOnAction { close() }
+    }
+}
+```
+
 Next: [[Type Safe CSS]]
