@@ -219,6 +219,6 @@ Remember that the `hbox` class is not added to HBoxes by default, so you would h
 
 ### Live reloading
 
-To have the Stylesheets reload automatically every time the Stage gains focus, start the app with the program parameter `--live-views` or call `reloadStylesheetsOnFocus()` in the `init` block of your `App` class. See [built in startup parameters](https://github.com/edvin/tornadofx/wiki/Application-Startup#built-in-startup-parameters) for more information.
+To have the Stylesheets reload automatically every time the Stage gains focus, start the app with the program parameter `--live-stylesheets` or call `reloadStylesheetsOnFocus()` in the `init` block of your `App` class. See [built in startup parameters](https://github.com/edvin/tornadofx/wiki/Application-Startup#built-in-startup-parameters) for more information.
 
 Next: [[Async Task Execution]]
