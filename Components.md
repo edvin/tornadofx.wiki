@@ -125,9 +125,35 @@ Note that the `+=` syntax can be used to add both views and arbitrary nodes to a
 
 When a user interface will only be used in one place at a time, a View is the better choice. For popups or other short lived objects, you might consider `Fragments` instead. A complex view might contain both other `Views and Fragments`. The `Fragment` class also has a convenient `openModal` and a corresponding `closeModal` function that will open the fragment in a modal window. The `openModal` function takes optional parameters to configure `stageStyle` and `modality` plus other options.
 
-### Live reloading
+## Live reloading
 
 To have the Views reload automatically every time the Stage gains focus, start the app with the program parameter `--live-views` or call `reloadViewsOnFocus()` in the `init` block of your `App` class. See [built in startup parameters](https://github.com/edvin/tornadofx/wiki/Application-Startup#built-in-startup-parameters) for more information.
+
+You can preserve state across reloads by returning a state object of your choosing in the `pack` method of your View, and recieve this state object in the reloaded View in the `unpack` method of your View. Example:
+
+```kotlin
+class LoginScreen : View() {
+    override val root: Parent by fxml()
+    val person = Person()
+    val username: TextField by fxid()
+    val password: TextField by fxid()
+​
+    init {
+        title = "Login"
+        username.bind(person.usernameProperty())
+        password.bind(person.passwordProperty())
+    }
+​
+    override fun pack() = person
+
+    override fun unpack(state: Any?) {
+        if (state is Person) {
+            person.username = state.username
+            person.password = state.password
+        }
+    }
+}
+```
 
 # Controllers
 
