@@ -217,4 +217,8 @@ val hboxes = root.selectAll(hbox)
 
 Remember that the `hbox` class is not added to HBoxes by default, so you would have to add it yourself for the above `selectAll` statement to work.
 
+### Live reloading
+
+To have the Stylesheets reload automatically every time the Stage gains focus, start the app with the program parameter `--live-views` or call `reloadStylesheetsOnFocus()` in the `init` block of your `App` class. See [the built in startup parameters](https://github.com/edvin/tornadofx/wiki/Application-Startup#built-in-startup-parameters) for more information.
+
 Next: [[Async Task Execution]]
