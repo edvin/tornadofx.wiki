@@ -125,6 +125,10 @@ Note that the `+=` syntax can be used to add both views and arbitrary nodes to a
 
 When a user interface will only be used in one place at a time, a View is the better choice. For popups or other short lived objects, you might consider `Fragments` instead. A complex view might contain both other `Views and Fragments`. The `Fragment` class also has a convenient `openModal` and a corresponding `closeModal` function that will open the fragment in a modal window. The `openModal` function takes optional parameters to configure `stageStyle` and `modality` plus other options.
 
+### Live reloading
+
+To have the Views reload automatically every time the Stage gains focus, start the app with the program parameter `--live-views` or call `reloadViewsOnFocus()` in the `init` block of your `App` class. See [built in startup parameters](https://github.com/edvin/tornadofx/wiki/Application-Startup#built-in-startup-parameters) for more information.
+
 # Controllers
 
 Business logic is contained in a `Controller`. All controllers are singletons, and can be injected into both other controllers and views. 
