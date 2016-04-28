@@ -15,7 +15,11 @@ It is also customary to load stylesheets in the `init` block of the App class:
 
 ```kotlin
 init {
+    // Import a file based stylesheet
     importStylesheet("/style.css")
+
+    // Import a type safe stylesheet
+    importStylesheet(Styles::class)
 }
 ```
 
