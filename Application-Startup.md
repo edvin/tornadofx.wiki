@@ -32,7 +32,7 @@ You can further override any JavaFX Lifecycle method if it fits your needs.
 
 ## Built-in startup parameters
 
-You can control certain parts of the framework by adding some program parameters. These parameters should only be used in development. The following table shows all the program parameters, their programmatic counterpart and description:
+You can control certain parts of the framework by adding some program parameters. These parameters should only be used in development and will only work when you've attached a debugger. The following table shows all the program parameters, their programmatic counterpart and description:
 
 | Parameter     | Programmatic counterpart           | Description  |
 | ------------- | --------------- | ------ |
