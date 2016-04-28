@@ -127,10 +127,10 @@ class MyView : View() {
     init {
         with(root) {
             tableview(persons) {
-                column("ID", Person::id)
-                column("Name", Person::name)
-                column("Birthday", Person::birthday)
-                column("Age", Person::age)
+                column("ID", Person::idProperty)
+                column("Name", Person::nameProperty)
+                column("Birthday", Person::birthdayProperty)
+                column("Age", Person::ageProperty)
             }
         }
     }
@@ -161,10 +161,10 @@ class MyView : View() {
     init {
         with(root) {
             tableview(persons) {
-                column("ID",Person::id)
-                column("Name", Person::name)
-                column("Birthday", Person::birthday)
-                column("Age",Person::age).cellFormat {
+                column("ID",Person::idProperty)
+                column("Name", Person::nameProperty)
+                column("Birthday", Person::birthdayProperty)
+                column("Age",Person::ageProperty).cellFormat {
                     if (it < 18) {
                         style = "-fx-background-color:#8b0000; -fx-text-fill:white"
                         text = it.toString()
@@ -213,10 +213,10 @@ class MyView : View() {
                 tab("Data", GridPane()) {
                     tableview<Person> {
                         items = persons
-                        column("ID", Person::id)
-                        column("Name", Person::name)
-                        column("Birthday", Person::birthday)
-                        column("Age", Person::age).cellFormat {
+                        column("ID", Person::idProperty)
+                        column("Name", Person::nameProperty)
+                        column("Birthday", Person::birthdayProperty)
+                        column("Age", Person::ageProperty).cellFormat {
                             if (it < 18) {
                                 style = "-fx-background-color:#8b0000; -fx-text-fill:white"
                                 text = it.toString()
@@ -368,9 +368,9 @@ val persons = FXCollections.observableArrayList(
 )
 
 val tableview = TreeTableView<Person>().apply {
-    column("Name", Person::name)
-    column("Department", Person::department)
-    column("Email", Person::email)
+    column("Name", Person::nameProperty)
+    column("Department", Person::departmentProperty)
+    column("Email", Person::emailProperty)
 
     /// Create the root item that holds all top level employees
     root = TreeItem(Person("Employees by leader", "", "", persons))
