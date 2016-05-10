@@ -11,6 +11,7 @@ These pages aim to tell you all you need to know to be productive with Tornado F
 * [[Binding]] - Binding UI controls to JavaFX Properties
 * [[Logging]] - Convenient logging in your apps
 * [[Type Safe Builders]] - Generate a Java FX object graph with builders
+* [[Forms]] - Quickly and declaratively create responsive forms
 * [[Type Safe CSS]] - Generate a CSS Stylesheet with builders
 * [[Async Task Execution]] - Background operations and UI updates
 * [[Extension Functions]] - Extension functions that keep your code lean and readable
