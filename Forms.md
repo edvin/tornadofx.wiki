@@ -81,4 +81,6 @@ class CustomerForm : View() {
 }
 ```
 
+![](http://i.imgur.com/YrkoyPm.png)
+
 Next: [[Type Safe CSS]]
