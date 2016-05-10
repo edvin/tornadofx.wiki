@@ -73,4 +73,20 @@ class CustomerForm : View() {
 
 ![](http://i.imgur.com/YrkoyPm.png)
 
+### CSS
+
+Take a look at the default [CSS Stylesheet](https://github.com/edvin/tornadofx/blob/master/src/main/resources/tornadofx/form.css)
+as a starting point. The substructure of a `Form` is described below.
+
+#### Substructure
+
+- form - VBox
+	- fieldset - VBox
+		- legend - Label
+		- field - Field
+			- label-container - HBox
+				- label - Label
+			- input-container - HBox
+				- arbitrary input components
+
 Next: [[Type Safe CSS]]
