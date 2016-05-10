@@ -73,7 +73,7 @@ class CustomerForm : View() {
 
 ![](http://i.imgur.com/YrkoyPm.png)
 
-### CSS
+### Styling with CSS
 
 Take a look at the default [CSS Stylesheet](https://github.com/edvin/tornadofx/blob/master/src/main/resources/tornadofx/form.css)
 as a starting point. The substructure of a `Form` is described below.
