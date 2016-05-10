@@ -8,7 +8,11 @@ Forms can be built using type safe builders or with FXML.
 
 A `Fieldset` contains a collection of `Field` entries. The `Fieldset` can have a title and optional icon. A `Field` has a label and icon as well, and a container for one or more input fields, much the same way as an HTML form.
 
+### Label position
+
 Fieldsets have a `labelPosition` value of `HORIZONTAL` by default, causing labels to appear to the left the input fields. Set the `labelPosition` to `VERTICAL` to have the label appear above the inputs.
+
+### Responsive layout
 
 By configuring the `wrapWidth`, a `HORIZONTAL` form will responsively fall back to a `VERTICAL` label layout to save space once the Form is resized to be smaller than the `wrapWidth`.
 
