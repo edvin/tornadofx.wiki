@@ -4,27 +4,17 @@
 
 Forms can be built using type safe builders or with FXML.
 
+### Fieldsets and Fields
+
+A `Fieldset` contains a collection of `Field` entries. The `Fieldset` can have a title and optional icon. A `Field` has a label and icon as well, and a container for one or more input fields, much the same way as an HTML form.
+
+Fieldsets have a `labelPosition` value of `HORIZONTAL` by default, causing labels to appear to the left the input fields. Set the `labelPosition` to `VERTICAL` to have the label appear above the inputs.
+
+By configuring the `wrapWidth`, a `HORIZONTAL` form will responsively fall back to a `VERTICAL` label layout to save space once the Form is resized to be smaller than the `wrapWidth`.
+
 ### FXML Example
  
-```xml
-<Form>
-    <Fieldset text="Contact Information" inputGrow="SOMETIMES">
-        <Field text="Id">
-            <TextField />
-        </Field>
-        <Field text="Username">
-            <TextField />
-        </Field>
-        <Field text="Zip/City">
-            <TextField minWidth="80" maxWidth="80" />
-            <TextField />
-        </Field>
-        <Field>
-            <Button text="Save"/>
-        </Field>
-    </Fieldset>
-</Form> 
-```
+![](https://pbs.twimg.com/media/CbC7BUHWAAATcLM.png:large)
 
 ### Code example with binding
 
