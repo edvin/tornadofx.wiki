@@ -77,6 +77,8 @@ class CustomerForm : View() {
 
 ![](http://i.imgur.com/YrkoyPm.png)
 
+There is an [example application](https://github.com/edvin/tornadofx-samples/blob/master/forms/src/main/java/no/tornado/fxsample/forms/CustomerForm.kt) that showcases the above form in the [TornadoFX-Samples](https://github.com/edvin/tornadofx-samples) project.
+
 ### Styling with CSS
 
 Take a look at the default [CSS Stylesheet](https://github.com/edvin/tornadofx/blob/master/src/main/resources/tornadofx/form.css)
