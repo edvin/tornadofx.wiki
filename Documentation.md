@@ -19,4 +19,5 @@ These pages aim to tell you all you need to know to be productive with Tornado F
 * [[REST Client]] - Communicate with an HTTP Endpoint
 * [[Charts]] - Charts
 * [[i18n]] - Internationalization support
+* [[Utilities]] - Helpers and utilities
 * [[Error Handler]] - Error reporting UI
