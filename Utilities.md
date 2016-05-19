@@ -41,6 +41,6 @@ textfield {
 }
 ```
 
-Using the `filterWhen` you can easily update the filter predicate based on some other mutable property as well.
+You can easily update the filter predicate based on any arbitrary mutable property by way of the `filterWhen` function.
 
 Next: [[Error Handler]]
