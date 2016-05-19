@@ -83,7 +83,7 @@ The traditional approach would be something like this:
 ```kotlin
 val nameField = TextField(person.name)
 
-val saveButton = Button("Save").apply {
+button("Save") {
     setOnAction {
         // Pull values from the UI and update the domain object
         person.name = nameField.text
@@ -93,16 +93,16 @@ val saveButton = Button("Save").apply {
 }
 ```
 
-While this works, it's cumbersome and creates a lot of boiler plate for heavy forms. Changes to the data would also not be automatically visible if the same data is displayed in other controls. We can make sure the person object is always kept in sync with the UI by "converting" the name property to an observable. Let's create a complete person editor:
+While this works, it's cumbersome and creates a lot of boiler plate for heavy forms. It's also bug prone. Changes to the data would not automatically be visible if the same data is displayed in other controls.
 
-```kotlin
+We can make sure the person object is always kept in sync with the UI by "converting" the name property to an observable. Let's create a complete person editor:
+
 ```kotlin
 class PersonEditor(val person: Person) : Fragment() {
     override val root = Form()
     val controller : PersonController by inject()
 
     init {
-        // Create a properties in a type safe manner
         val nameProperty = observable(person, JavaPerson::getName, JavaPerson::setName)
         val ageProperty = observable(person, JavaPerson::getAge, JavaPerson::setAge)
 
@@ -111,7 +111,6 @@ class PersonEditor(val person: Person) : Fragment() {
                 textfield(nameProperty)
             }
             fieldset("Age") {
-                // Bind the age property to the textfield and convert from Int
                 textfield(ageProperty, IntegerStringConverter())
             }
             button("Save") {
