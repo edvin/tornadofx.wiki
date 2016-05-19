@@ -19,6 +19,8 @@ val table = TableView<Person>()
 val data = SortedFilteredList(persons).bindTo(table)
 ```
 
+The `bindTo` function takes care of assigning the data to the `items` property of the TableView, as well as connecting the `comparatorProperty` of the TableView and the sorted data. You can optionally assign the `tableView.items` manually instead.
+
 Items can be updated by calling `data.items.setAll` or `data.items.addAll` at a later time if needed.
 
 ### Filter predicate
