@@ -23,13 +23,14 @@ Items can be updated by calling `data.items.setAll` or `data.items.addAll` at a 
 
 ### Filter predicate
 
-The filter predicate controls what data from the original list should be shown to the user. The predicate takes an item and should returns a `boolean` to signal if the item should be visible. The list automatically refreshes when the predicate changes.
+The filter predicate controls the visible items. It accepts an item and should returns a `Boolean` to signal visibility. The list automatically refreshes when the predicate changes.
 
 ```kotlin
 // Let the list show only adults
 data.predicate = { it.age > 18 }
-
 ```
+
+### Filter based on user input
 
 The `filterWhen` function can be supplied with an observable value and a filter expression to make the predicate update whenever the observable value changes. This is very handy for filtering a list based on user input:
 
@@ -39,5 +40,7 @@ textfield {
     data.filterWhen(textProperty(), { query, item -> item.matches(query) } )
 }
 ```
+
+Using the `filterWhen` you can easily update the filter predicate based on some other mutable property as well.
 
 Next: [[Error Handler]]
