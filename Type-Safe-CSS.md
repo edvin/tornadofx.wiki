@@ -221,4 +221,32 @@ Remember that the `hbox` class is not added to HBoxes by default, so you would h
 
 To have the Stylesheets reload automatically every time the Stage gains focus, start the app with the program parameter `--live-stylesheets` or call `reloadStylesheetsOnFocus()` in the `init` block of your `App` class. See [built in startup parameters](https://github.com/edvin/tornadofx/wiki/Application-Startup#built-in-startup-parameters) for more information.
 
+### Control specific stylesheets
+
+JavaFX has a mechanism for including a stylesheet only if a certain control is ever loaded. You can utilise this method even for TornadoFX Type Safe CSS as well. The mechanism requires you to return an string representing an url of the stylesheet in the `getUserAgentStylesheet` method of the `Control` class. The `Stylesheet` class has a function to turn your type safe stylesheet into an url that actually contains the whole base64 encoded stylesheet in the url itself.
+
+```kotlin
+class DangerButton : Button("Danger!") {
+    init {
+        addClass(dangerButton)
+    }
+    override fun getUserAgentStylesheet() = DangerButtonStyles().base64URL.toExternalForm()
+}
+
+class DangerButtonStyles : Stylesheet() {
+    companion object {
+        val dangerButton by cssclass()
+    }
+
+    init {
+        select(dangerButton) {
+            backgroundInsets = box(0.px)
+            fontWeight = FontWeight.BOLD
+            fontSize = 20.px
+            padding = box(10.px)
+        }
+    }
+}
+```
+
 Next: [[Async Task Execution]]
