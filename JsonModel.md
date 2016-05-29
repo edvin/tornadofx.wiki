@@ -9,24 +9,55 @@ The [[REST Client]] that comes with Tornado FX can convert data to and from the 
 `toJSON` is called to convert your model object to a JSON payload. It receives a `JsonBuilder` where you can set the values of the model object.
 
 ```kotlin
-class Customer : JsonModel {
+class Person : JsonModel {
     var id by property<Int>()
-    fun idProperty() = getProperty(Customer::id)
+    fun idProperty() = getProperty(Person::id)
 
-    var name by property<String>()
-    fun nameProperty() = getProperty(Customer::name)
+    var firstName by property<String>()
+    fun firstNameProperty() = getProperty(Person::firstName)
+
+    var lastName by property<String>()
+    fun lastNameProperty() = getProperty(Person::lastName)
+
+    val phones = FXCollections.observableArrayList<Phone>()
 
     override fun updateModel(json: JsonObject) {
         with(json) {
             id = int("id")
-            name = string("name")
+            firstName = string("firstName")
+            lastName = string("lastName")
+            phones.setAll(getJsonArray("phones").toModel())
         }
     }
 
     override fun toJSON(json: JsonBuilder) {
         with(json) {
             add("id", id)
-            add("name", name)
+            add("firstName", firstName)
+            add("lastName", lastName)
+            add("phones", phones.toJSON())
+        }
+    }
+}
+
+class Phone : JsonModel {
+    var id by property<Int>()
+    fun idProperty() = getProperty(Phone::id)
+
+    var number by property<String>()
+    fun numberProperty() = getProperty(Phone::number)
+
+    override fun updateModel(json: JsonObject) {
+        with(json) {
+            id = int("id")
+            number = string("number")
+        }
+    }
+
+    override fun toJSON(json: JsonBuilder) {
+        with(json) {
+            add("id", id)
+            add("number", number)
         }
     }
 }
