@@ -13,70 +13,93 @@ A `View` will contain your view controller logic, as well as the actual hierarch
 ### UI built with Kotlin
 
 ```kotlin
-class HelloWorld : View() {
-    override val root = HBox(Label("Hello world")) 
+class CounterView : View() {
+    override val root = BorderPane()
+    val counter = SimpleIntegerProperty()
 
     init {
-        root += Label("Another label")
+        title = "Counter"
+
+        with (root) {
+            style {
+                padding = box(20.px)
+            }
+
+            center {
+                vbox(10.0) {
+                    alignment = Pos.CENTER
+
+                    label() {
+                        bind(counter)
+                        style { fontSize = 25.px }
+                    }
+
+                    button("Click to increment").setOnAction {
+                        increment()
+                    }
+                }
+            }
+        }
+    }
+
+    fun increment() {
+        counter.value += 1
     }
 }
 ```
-> A Simple View with an `HBox` root node and additional nodes added in the `init` block
-
-Kotlin views can also utilize the [type safe builders](Type Safe Builders) that comes with Tornado FX.
-
-```kotlin
-with(root) {
-    hbox {
-        label("Name") {
-            addClass("fieldLabel")
-        }
-
-        textfield {
-            promptText = "Enter your name"
-        }
-    }
-}
-```
-> Additional nodes added using the [Type Safe Builders](type safe builder) pattern
+> A Counter app with type safe inline styles, binding and an action
 
 ### UI built with FXML
 
-Instead of building your UI in Kotlin directly, you can also pull in the root node from an *FXML* file with the same name as the view. You can access the root node created from *FXML* directly in `init`.
+Instead of building your UI in Kotlin directly, you can also pull in the root node from an *FXML* file. You can access the root node created from *FXML* directly in `init`.
 
 ```kotlin
-class HelloWorld : View() {
-    override val root: HBox by fxml()
-    val myLabel: Label by fxid()
+class CounterView : View() {
+    override val root : BorderPane by fxml()
+    val counter = SimpleIntegerProperty()
+    val counterInfo: Label by fxid()
 
     init {
-        myLabel.text = "Hello world"
+        title = "Counter"
+        counterInfo.bind(counter)
     }
 
-}
-```
+    fun increment() {
+        counter.value += 1
+    }
+}```
 > The view is loaded from *FXML* and the Label is injected with the `fxid()` delegate.
 
-It is also possible to use the *@FXML* annotation, but it is not a best practice. If you want to use  it, the syntax would be `@FXML lateinit var label: Label`. It is more verbose, and you get a `var` instead of a `val`, so use the `fxid()` delegate unless you have a very good reason to avoid it.
+It is also possible to use the *@FXML* annotation instead of `fxid()`, but it is not a best practice. If you want to use  it, the syntax would be `@FXML lateinit var label: Label`. It is more verbose, and you get a `var` instead of a `val`, so use the `fxid()` delegate unless you have a very good reason to avoid it.
+
+The corresponding `CounterView.fxml` would look like this:
+
+```xml
+<BorderPane xmlns="http://javafx.com/javafx/null" xmlns:fx="http://javafx.com/fxml/1">
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <center>
+        <VBox alignment="CENTER" spacing="10">
+            <Label fx:id="counterInfo">
+                <font>
+                    <Font size="20"/>
+                </font>
+            </Label>
+            <Button text="Click to increment" onAction="#increment"/>
+        </VBox>
+    </center>
+</BorderPane>
+```
 
 ### Alternative view location
 
 You can override the default convention and place the FXML anywhere you like by specifying it's location:
 
 ```kotlin
-override val root: HBox by fxml("my/view.fxml")
+override val root: HBox by fxml("/views/view.fxml")
 ```
-
-The corresponding FXML looks like this:
-
-```xml
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.HBox?>
-<HBox prefHeight="200" xmlns:fx="http://javafx.com/fxml/1">
-    <Label fx:id="myLabel" />
-</HBox>
-```
-> *HelloWorld.fxml*
 
 ## View title
 
