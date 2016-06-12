@@ -67,7 +67,8 @@ class CounterView : View() {
     fun increment() {
         counter.value += 1
     }
-}```
+}
+```
 > The view is loaded from *FXML* and the Label is injected with the `fxid()` delegate.
 
 It is also possible to use the *@FXML* annotation instead of `fxid()`, but it is not a best practice. If you want to use  it, the syntax would be `@FXML lateinit var label: Label`. It is more verbose, and you get a `var` instead of a `val`, so use the `fxid()` delegate unless you have a very good reason to avoid it.
