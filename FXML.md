@@ -2,7 +2,7 @@
 
 # (Work in progress)
 
-# FXML user interfaces
+# FXML based user interfaces
 
 The type safe builders of TornadoFX provide a fast, easy and declarative way to construct your UI and is for most cases your best choice. JavaFX does however also support an XML-based language that can do the same thing.
 
