@@ -24,7 +24,7 @@ If you are unfamiliar with FXML and want to stick with the builders, feel free t
 
 ## How it works
 
-As you have seen earlier, the `root` property of a `View` represents the hierarchy of Nodes that build up the user interface. When you work with FXML, you don't instantiate this root node directly, but instead asks TornadoFX to load it from a corresponding FXML file. By default, TornadoFX will look for a file with the same name as your view with the `.fxml` file ending, in the same package as your `View` class. You can also override the FXML location with a parameter if you want to put all your FXML files in a single folder, for example `/view` or similar.
+As you have seen earlier, the `root` property of a `View` represents the hierarchy of Nodes that build up the user interface. When you work with FXML, you don't instantiate this root node directly, but instead asks TornadoFX to load it from a corresponding FXML file. By default, TornadoFX will look for a file with the same name as your view with the `.fxml` file ending, in the same package as your `View` class. You can also override the FXML location with a parameter if you want to put all your FXML files in a single folder or arrange them some other way that does not directly correspond to your View location.
 
 ## A simple example
 
