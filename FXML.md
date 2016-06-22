@@ -22,6 +22,39 @@ If you're converting an existing JavaFX application to TornadoFX, chances are yo
 
 If you are unfamiliar with FXML and want to stick with the builders, feel free to skip this chapter or take a look at the [official FXML documentation](https://docs.oracle.com/javase/8/javafx/fxml-tutorial/why_use_fxml.htm) to learn more about it.
 
+## How it works
+
+As you have seen earlier, the `root` property of a `View` represents the hierarchy of Nodes that build up the user interface. When you work with FXML, you don't instantiate this root node directly, but instead asks TornadoFX to load it from a corresponding FXML file. By default, TornadoFX will look for a file with the same name as your view with the `.fxml` file ending, in the same package as your `View` class. You can also override the FXML location with a parameter if you want to put all your FXML files in a single folder, for example `/view` or similar.
+
+## A simple example
+
+Let's create a basic user interface that presents you with a label and a button. We will add functionality to this view so that when the button is clicked, the label will update with the number of times the button has been clicked.
+
+Create a file named `CounterView.fxml` with the following content:
+
+```xml
+<BorderPane xmlns="http://javafx.com/javafx/null" xmlns:fx="http://javafx.com/fxml/1">
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <center>
+        <VBox alignment="CENTER" spacing="10">
+            <Label text="0">
+                <font>
+                    <Font size="20"/>
+                </font>
+            </Label>
+            <Button text="Click to increment" />
+        </VBox>
+    </center>
+</BorderPane>
+```
+
+If you load this file in Scene Builder you will see the following result:
+
+![](http://i.imgur.com/WulUHYa.png)
+
 ## fxml
 ## fxid
 ## Actions
