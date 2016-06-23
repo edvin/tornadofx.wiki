@@ -55,7 +55,7 @@ If you load this file in Scene Builder you will see the following result:
 
 ![](http://i.imgur.com/WulUHYa.png)
 
-## The `fxml()` delegate
+## Load the FXML file with the `fxml()` delegate
 
 Now we need to load this Node hierarchy into the `root` node of our View. We define the following View class:
 
@@ -94,11 +94,49 @@ We want the `increment()` function to be called whenever the button is clicked. 
 
 Since the FXML file automatically gets bound to our View, we can reference functions via the `#functionName` syntax. Note that we do not add parenthesis to the function call, and you cannot pass parameters directly. You can however add a parameter of type `javafx.event.ActionEvent` to the `increment` function if you want inspect the source Node of the action or check what kind of action triggered the button. For this example we don't need it, so we leave the `increment` function without parameters.
 
+## Access Nodes with the `fxid` delegate
 
-## fxml
-## fxid
-## Actions
-## Localization
+The next thing we want to do is to get a hold of the Label from the FXML file so that we can bind the `counter` value to the `text` property of the Label. We need an identifier for the Label, so in our FXML file we add the `fx:id` attribute to it:
+
+```xml
+<Label fx:id="counterLabel">
+```
+
+Now we can inject this Label into our View class:
+
+```kotlin
+val counterLabel : Label by fxid()
+```
+
+This tells TornadoFX to look for a Node with the `fx:id` property set to the same name as the property we defined (counterLabel). It is also possible to use another property name in the View and add a name parameter to the `fxid` delegate:
+
+```kotlin
+val myLabel : Label by fxid("counterLabel")
+```
+
+Now that we have a hold of the Label, we can use the binding shortcuts of TornadoFX to bind the counter value to the text property of the Label. The whole View now looks like this:
+
+```kotlin
+class CounterView : View() {
+    override val root : BorderPane by fxml()
+    val counter = SimpleIntegerProperty()
+    val counterLabel: Label by fxid()
+
+    init {
+        counterLabel.bind(counter)
+    }
+
+    fun increment() {
+        counter.value += 1
+    }
+}
+```
+
+Our app is now complete. Every time the button is clicked, the label will reflect the new number of total clicks.
+
+## TODO: Localization
+
+JavaFX has strong support for multi language UI's. 
 
 # A note on Scene Builder
 
