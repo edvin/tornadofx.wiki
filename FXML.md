@@ -55,6 +55,46 @@ If you load this file in Scene Builder you will see the following result:
 
 ![](http://i.imgur.com/WulUHYa.png)
 
+## The `fxml()` delegate
+
+Now we need to load this Node hierarchy into the `root` node of our View. We define the following View class:
+
+```kotlin
+class CounterView : View() {
+    override val root : BorderPane by fxml()
+}
+```
+
+The `fxml()` delegate takes care of loading the corresponding `CounterView.fxml` into the `root` property for us. If we placed `CounterView.fxml` in an alternate location, let's say `/views/`, we would add a parameter:
+
+```kotlin
+class CounterView : View() {
+    override val root : BorderPane by fxml("/views/CounterView.fxml")
+}
+```
+
+This is enough to show the UI, but it has no functionality. We need to define a variable that can represent the number of times the button has been clicked. We add a variable called `counter` and define a function that will increment it's value:
+
+```kotlin
+class CounterView : View() {
+    override val root : BorderPane by fxml()
+    val counter = SimpleIntegerProperty()
+
+    fun increment() {
+        counter.value += 1
+    }
+}
+```
+
+We want the `increment()` function to be called whenever the button is clicked. Back in our FXML file, we add the `onAction` attribute to the button:
+
+```xml
+<Button text="Click to increment" onAction="#increment"/>
+```
+
+Since the FXML file automatically gets bound to our View, we can reference functions via the `#functionName` syntax. Note that we do not add parenthesis to the function call, and you cannot pass parameters directly. You can however add a parameter of type `javafx.event.ActionEvent` to the `increment` function if you want inspect the source Node of the action or check what kind of action triggered the button. For this example we don't need it, so we leave the `increment` function without parameters.
+
+
 ## fxml
 ## fxid
 ## Actions
