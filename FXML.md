@@ -143,6 +143,7 @@ Let's internationalize the button label in our UI. Create a file called `Counter
 ```
 clickToIncrement=Click to increment
 ```
+> The default resource bundle for our UI
 
 If you want to support multiple languages, create a file with the same base name followed by an underscore, followed by the language code. To support French, create the file `CounterView_fr.properties`. The closest match to the current locale will be used.
 
