@@ -1,7 +1,5 @@
 > [Wiki](Home) ▸ [[Documentation]] ▸ **FXML**
 
-# (Work in progress)
-
 # FXML based user interfaces
 
 The type safe builders of TornadoFX provide a fast, easy and declarative way to construct your UI and is for most cases your best choice. JavaFX does however also support an XML-based language that can do the same thing.
@@ -134,9 +132,25 @@ class CounterView : View() {
 
 Our app is now complete. Every time the button is clicked, the label will reflect the new number of total clicks.
 
-## TODO: Localization
+## Internationalization
 
-JavaFX has strong support for multi language UI's. 
+JavaFX has strong support for multi language UI's. To support Internationalization in FXML you normally have to register a resource bundle with the FXMLLoader and it will in return replace instances of resource names with their locale-specific value. A resource name is the key in the resource bundle prepended with '%'.
+
+TornadoFX makes this a lot easier by supporting a convention for resource bundles: Create a resource bundle with the same base name as your View, and it will be automatically loaded, both for use programatically within the View and from the FXML file.
+
+Let's internationalize the button label in our UI. Create a file called `CounterView.properties` and add the following content:
+
+```
+clickToIncrement=Click to increment
+```
+
+If you want to support multiple languages, create a file with the same base name followed by an underscore, followed by the language code. To support French, create the file `CounterView_fr.properties`. The closest match to the current locale will be used.
+
+Now we simply need to swap the button text with the resource key in the FXML file:
+
+```xml
+<Button text="%clickToIncrement" onAction="#increment"/>
+```
 
 # A note on Scene Builder
 
