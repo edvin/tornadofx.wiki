@@ -43,8 +43,6 @@ class PersonEditor : View() {
 
             right {
                 form {
-                    style { prefWidth = 300.px }
-
                     fieldset("Edit person") {
                         field("Name") {
                             textfield() {
@@ -130,8 +128,6 @@ class PersonEditor : View() {
 
             right {
                 form {
-                    style { prefWidth = 300.px }
-
                     fieldset("Edit person") {
                         field("Name") {
                             textfield(model.name)
@@ -204,9 +200,40 @@ button("Reset") {
 
 When the button is pressed, any changes are discarded and the text fields show the actual person object data again.
 
+## Dirty checking
+
+The model has an observable property called `dirtyStateProperty`. This is a boolean property you can observe to enable or disable certain features. For example, we could easily disable the save button until there are actual changes. The updated save button would look like this:
+
+```kotlin
+button("Save") {
+    disableProperty().bind(model.dirtyStateProperty().not())
+    setOnAction {
+        save()
+    }
+}
+```
+
+We connect the `disableProperty` of the button with an observable boolean property that is true when the model is not dirty (notice the `.not()` call to create a negated binding.
+
+## The PersonModel
+
+You've probably been wondering about how the PersonModel is implemented. Well, here it is:
+
+```kotlin
+class PersonModel(var person: Person) : ViewModel() {
+    val name = bind { person.nameProperty() }
+    val title = bind { person.titleProperty() }
+}
+```
+
+It can hold a `Person` object, and it has defined two weird looking properties called `name` and `title` via the `bind` delegate. I know, I know.. this looks weird, but it is a very good reason for it. The `{ person.nameProperty()` parameter to the `bind`function is a function that returns a property. This returned property is examined by the ViewModel, and a new property of the same type is created and put into the `name` property of the view model.
+
+When we bind a text field to the `name` property of the model, only the copy is updated when you type into the text field. The ViewModel keeps track of which actual property belongs to which facade, and when you call `commit` the values from the facade are flushed into the actual backing property. On the flip side, when you call `rollback` the exact opposite happens: The actual property value is flushed into the facade.
+
+The reason this is done like a code block is that it can be called again to update the 
+
+
+
 ## rebind - manually and explain rebindOnChange + the shortcut for tableview and listview
-
-## dirty
-
  
 Next: [[Type Safe CSS]]
