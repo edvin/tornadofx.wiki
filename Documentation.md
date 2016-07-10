@@ -19,7 +19,7 @@ These pages aim to tell you all you need to know to be productive with Tornado F
 * [[Extension Functions]] - Extension functions that keep your code lean and readable
 * [[JsonModel]] - Convert your domain models to and from JSON
 * [[REST Client]] - Communicate with an HTTP Endpoint
-* [[LayoutDebugger]] - Debug your layouts in-vm
+* [[Layout Debugger]] - Debug your layouts in-vm
 * [[Charts]] - Charts
 * [[i18n]] - Internationalization support
 * [[Utilities]] - Helpers and utilities
