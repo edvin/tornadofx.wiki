@@ -20,13 +20,13 @@ class PersonEditor : View() {
     var nameField : TextField by singleAssign()
     var titleField : TextField by singleAssign()
     var personTable : TableView<Person> by singleAssign()
+    // Some fake data for our table
     val persons = listOf(Person("John", "Manager"), Person("Jay", "Worker bee")).observable()
 
     init {
         title = "Person Editor"
 
         with(root) {
-
             center {
                 // TableView showing a list of people
                 tableview(persons) {
@@ -103,11 +103,108 @@ When it's time to save the edited person, the save function has to extract the t
 
 ## Introducing ViewModel
 
-In the following example we have introduced ViewModel as a mediator between the `TableView` and the `Form`, but equally important it acts as a mediator between the data in the text fields and the data in the actual Person object.
+In the following example we have introduced ViewModel as a mediator between the `TableView` and the `Form`, but equally important it acts as a mediator between the data in the text fields and the data in the actual Person object. As you will see, the code is much shorter and easier to reason about.
 
+```kotlin
+class PersonEditor : View() {
+    override val root = BorderPane()
+    val persons = listOf(Person("John", "Manager"), Person("Jay", "Worker bee")).observable()
+    // The model is initialised with an empty Person - explanation below
+    val model = PersonModel(Person())
 
+    init {
+        title = "Person Editor"
 
+        with(root) {
+            center {
+                tableview(persons) {
+                    column("Name", Person::nameProperty)
+                    column("Title", Person::titleProperty)
 
+                    // Update the person inside the view model on selection change
+                    model.rebindOnChange(this) { selectedPerson ->
+                        person = selectedPerson ?: Person()
+                    }
+                }
+            }
+
+            right {
+                form {
+                    style { prefWidth = 300.px }
+
+                    fieldset("Edit person") {
+                        field("Name") {
+                            textfield(model.name)
+                        }
+                        field("Title") {
+                            textfield(model.title)
+                        }
+                        button("Save") {
+                            setOnAction {
+                                save()
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    private fun save() {
+        // Flush changes from the text fields into the model
+        model.commit()
+
+        // The edited person is contained in the model
+        val person = model.person
+
+        // A real application would persist the person here
+        println("Saving ${person.name} / ${person.title}")
+    }
+
+}
+```
+
+This looks a lot better, but what's going on here?
+
+We have introduced a subclass of ViewModel called `PersonModel`. The model holds a `Person` object and has properties for the `name` and `title` fields. We will discuss the model further after we have looked at the rest of the code.
+
+Note that we hold no reference to the tableview or the the text fields. A part from a lot less code, the first big change is the way we update the person inside the model:
+
+```kotlin
+model.rebindOnChange(this) { selectedPerson ->
+    person = selectedPerson ?: Person()
+}
+```
+
+The `rebindOnChange` function takes the `TableView` as an argument and a function that will be called when the selection changes. This function is called on the model itself and has the selected person as it's single argument. We assign the selected person to the `person` property of the model, or to a new `Person` if the selection was empty. That way we ensure that there is always data for the model to present.
+
+Now when we create the textfields, we bind the model properties directly to it:
+
+```kotlin
+field("Name") {
+    textfield(model.name)
+}
+```
+
+Even when the selection changes, the model properties remain the same, but the underlying data inside the properties are updated. We totally avoid the manual binding from our previous attempt.
+
+Another big change in this version is that the data in the table does not update when we type into the text fields. This is because the model has exposed a copy of the properties from the person object and does not write back into the actual person object before we call `model.commit()`. This is exactly what we do in the `save` function. Once `commit` has been called, the data in the facade is flushed back into our person object and the table will now reflect our changes.
+
+## Rollback
+
+Since the model holds a reference to the actual person object we can can reset the text fields to reflect the actual data in our person object. We could add a reset button like this:
+
+```kotlin
+button("Reset") {
+    model.rollback()
+}
+```
+
+When the button is pressed, any changes are discarded and the text fields show the actual person object data again.
+
+## rebind - manually and explain rebindOnChange + the shortcut for tableview and listview
+
+## dirty
 
  
 Next: [[Type Safe CSS]]
