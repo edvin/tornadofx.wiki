@@ -13,6 +13,7 @@ These pages aim to tell you all you need to know to be productive with Tornado F
 * [[Logging]] - Convenient logging in your apps
 * [[Type Safe Builders]] - Generate a Java FX object graph with builders
 * [[Forms]] - Quickly and declaratively create responsive forms
+* [[ViewModel]] - A helper for cleaner separation of UI/business logic
 * [[Type Safe CSS]] - Generate a CSS Stylesheet with builders
 * [[Async Task Execution]] - Background operations and UI updates
 * [[Extension Functions]] - Extension functions that keep your code lean and readable
