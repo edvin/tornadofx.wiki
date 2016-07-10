@@ -196,7 +196,9 @@ Since the model holds a reference to the actual person object we can can reset t
 
 ```kotlin
 button("Reset") {
-    model.rollback()
+    setOnAction {
+        model.rollback()
+    }
 }
 ```
 
