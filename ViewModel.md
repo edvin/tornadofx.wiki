@@ -202,7 +202,7 @@ When the button is pressed, any changes are discarded and the text fields show t
 
 ## Dirty checking
 
-The model has an observable property called `dirtyStateProperty`. This is a boolean property you can observe to enable or disable certain features. For example, we could easily disable the save button until there are actual changes. The updated save button would look like this:
+The model has an observable property called `dirtyStateProperty`. This is a boolean observable property you can observe to enable or disable certain features. For example, we could easily disable the save button until there are actual changes. The updated save button would look like this:
 
 ```kotlin
 button("Save") {
@@ -213,7 +213,7 @@ button("Save") {
 }
 ```
 
-We connect the `disableProperty` of the button with an observable boolean property that is true when the model is not dirty (notice the `.not()` call to create a negated binding.
+We connect the `disableProperty` of the button with an observable boolean property that is true when the model is not dirty (notice the `.not()` call to create a negated binding. Note that there is also a function called `isDirty` that returns a plain `Boolean` value representing the current state of the model.
 
 ## The PersonModel
 
@@ -230,10 +230,66 @@ It can hold a `Person` object, and it has defined two weird looking properties c
 
 When we bind a text field to the `name` property of the model, only the copy is updated when you type into the text field. The ViewModel keeps track of which actual property belongs to which facade, and when you call `commit` the values from the facade are flushed into the actual backing property. On the flip side, when you call `rollback` the exact opposite happens: The actual property value is flushed into the facade.
 
-The reason this is done like a code block is that it can be called again to update the 
+The reason the actual property is wrapped in a function is that this makes it possible to change the `person` variable and then extract the property from that new person. You can read more about this below (rebinding).
 
+## Supporting source objects that doesn't expose JavaFX properties
 
+You probably wondered how to deal with domain objects that doesn't use JavaFX properties. Maybe you have a simple POJO with getters and setters, or normal kotlin `var` type properties. Since `ViewModel` requires JavaFX properties, TornadoFX comes with powerful wrappers that can turn any type of property into an observable JavaFX property. Here are some examples:
 
-## rebind - manually and explain rebindOnChange + the shortcut for tableview and listview
- 
+```kotlin
+// Java POJO getter/setter property
+class JavaPersonViewModel(person: JavaPerson) : ViewModel() {
+    val name = bind { person.observable(JavaPerson::getName, JavaPerson::setName) }
+}
+
+// Kotlin var property
+class PersonVarViewModel(person: Person) : ViewModel() {
+    val name = bind { person.observable(Person::name) }
+}
+```
+
+As you can see, it's very easy to convert any property type to an observable property. With the upcoming Kotlin 1.1 the above syntax will be further simplified for non-JavaFX based properties.
+
+## Rebinding
+
+As you saw in the TableView example above, it is possible to change the domain object that is wrapped by the ViewModel. This test case from the framework tests sheds some more light on that:
+
+```kotlin
+@Test fun swap_source_object() {
+    val person1 = Person("Person 1")
+    val person2 = Person("Person 2")
+
+    val model = PersonModel(person1)
+    assertEquals(model.name, "Person 1")
+
+    model.rebind {
+        person = person2
+    }
+
+    assertEquals(model.name, "Person 2")
+}
+```
+
+The test creates two `Person` objects and a `ViewModel`. The model is initialised with the first person object. It then checks that `model.name` corresponds to the name in `person1`. Now something weird happens:
+
+```kotlin
+model.rebind {
+    person = person2
+}
+```
+
+The code executed inside the `rebind` block above will be carried out and then all the properties of the model is updated with values from the new source object. This is actually analogous to writing:
+
+```kotlin
+model.person = person2
+model.rebind()
+}
+```
+
+The form you choose is up to you, but the first form makes sure you don't forget to call rebind. After `rebind` is called, the model is not dirty and all values will reflect the ones form the new source object or source objects. It's important to note that you can pass multiple source objects to a view model and update all or some of them as you see fit.
+
+### Rebind listener
+
+Our TableView example called the `rebindOnChange` function and passed in a TableView as the first argument. This made sure that rebind was called whenever the selection of the TableView changed. This is actually just a shortcut to another function with the same name that takes an observable and calls rebind whenever that observable changes. This way you don't need to call rebind manually as long as you have an observable that represent the state change that should case the model to rebind.
+
 Next: [[Type Safe CSS]]
