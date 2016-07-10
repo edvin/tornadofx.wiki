@@ -107,7 +107,6 @@ In the following example we have introduced ViewModel as a mediator between the 
 class PersonEditor : View() {
     override val root = BorderPane()
     val persons = listOf(Person("John", "Manager"), Person("Jay", "Worker bee")).observable()
-    // The model is initialised with an empty Person - explanation below
     val model = PersonModel(Person())
 
     init {
