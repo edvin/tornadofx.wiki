@@ -3,6 +3,7 @@
 These pages aim to tell you all you need to know to be productive with Tornado FX. They are structured so you can read them chronologically. Please [file issues](https://github.com/edvin/tornadofx/issues) if you spot errors or think something is missing.
 
 * [[Components]] - View, Fragment and Controller explained
+* [[FXML]] - Building user interfaces in FXML
 * [[Application Startup]] - How to bootstrap your application
 * [[Dependency Injection]] - Find and inject your components
 * [[Config]] - Support for arbitrary per-component configuration settings
@@ -17,6 +18,7 @@ These pages aim to tell you all you need to know to be productive with Tornado F
 * [[Extension Functions]] - Extension functions that keep your code lean and readable
 * [[JsonModel]] - Convert your domain models to and from JSON
 * [[REST Client]] - Communicate with an HTTP Endpoint
+* [[LayoutDebugger]] - Debug your layouts in-vm
 * [[Charts]] - Charts
 * [[i18n]] - Internationalization support
 * [[Utilities]] - Helpers and utilities
