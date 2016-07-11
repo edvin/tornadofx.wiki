@@ -288,6 +288,16 @@ The form you choose is up to you, but the first form makes sure you don't forget
 
 ### Rebind listener
 
-Our TableView example called the `rebindOnChange` function and passed in a TableView as the first argument. This made sure that rebind was called whenever the selection of the TableView changed. This is actually just a shortcut to another function with the same name that takes an observable and calls rebind whenever that observable changes. This way you don't need to call rebind manually as long as you have an observable that represent the state change that should case the model to rebind.
+Our TableView example called the `rebindOnChange` function and passed in a TableView as the first argument. This made sure that rebind was called whenever the selection of the TableView changed. This is actually just a shortcut to another function with the same name that takes an observable and calls rebind whenever that observable changes. If you call this function you don't need to call rebind manually as long as you have an observable that represent the state change that should cause the model to rebind.
+
+As you saw, TableView has special rebind support for the `selectionModel.selectedItemProperty`. If not for the special support, you would have to write it like this:
+
+```kotlin
+model.rebindOnChange(table.selectionModel.selectedItemProperty()) {
+    person = table.selectedItem ?: Person() 
+}
+```
+
+The above example is included to clarify how the `rebindOnChange` function works under the hood. For real use cases involving a TableView you should opt for shorter version.
 
 Next: [[Type Safe CSS]]
