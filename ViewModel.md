@@ -294,7 +294,7 @@ As you saw, TableView has special rebind support for the `selectionModel.selecte
 
 ```kotlin
 model.rebindOnChange(table.selectionModel.selectedItemProperty()) {
-    person = table.selectedItem ?: Person() 
+    person = it ?: Person() 
 }
 ```
 
