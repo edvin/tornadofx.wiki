@@ -214,6 +214,28 @@ button("Save") {
 
 We connect the `disableProperty` of the button with an observable boolean property that is true when the model is not dirty (notice the `.not()` call to create a negated binding. Note that there is also a function called `isDirty` that returns a plain `Boolean` value representing the current state of the model.
 
+There is also a function called `isDirty` which returns a boolean representing the dirty state.
+
+## Dirty Properties
+
+You can check if a property is dirty, meaning that it has been changed compared to the underlying source object value.
+
+```kotlin
+val nameWasChanged = model.isDirty(model.name)
+```
+
+There is also a shorter version that does the same:
+
+```kotlin
+val nameWasChange = model.isDirty { name }
+```
+
+Correspondingly you will find `model.isNotDirty` properties as well.
+
+## Extracting the source object value
+
+To find the backing object value for a property you can call `model.backingValue(property)`.
+
 ## The PersonModel
 
 You've probably been wondering about how the PersonModel is implemented. Well, here it is:
