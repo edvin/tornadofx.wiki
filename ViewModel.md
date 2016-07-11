@@ -298,6 +298,6 @@ model.rebindOnChange(table.selectionModel.selectedItemProperty()) {
 }
 ```
 
-The above example is included to clarify how the `rebindOnChange` function works under the hood. For real use cases involving a TableView you should opt for shorter version.
+The above example is included to clarify how the `rebindOnChange` function works under the hood. For real use cases involving a TableView you should opt for the shorter version.
 
 Next: [[Type Safe CSS]]
