@@ -178,7 +178,7 @@ s(button, textInput) {
 
 passwordField {
     +flat
-    backgroundColor = Color.RED
+    backgroundColor += Color.RED
 }
 ```
 
