@@ -8,7 +8,7 @@ To help with implementing these patterns, TornadoFX provides a tool called `View
 
 ## A typical use case
 
-Say you have a given domain type `Person`. 
+Say you have a given domain type `Person`. We allow its two properties to be nullable for the sake of editing, and those values may have to be inputted later by the user. 
 
 ```kotlin
 class Person(name: String? = null, title: String? = null) {
