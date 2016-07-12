@@ -95,4 +95,4 @@ as a starting point. The substructure of a `Form` is described below.
 			- input-container - HBox
 				- arbitrary input components
 
-Next: [[Type Safe CSS]]
+Next: [[ViewModel]]
