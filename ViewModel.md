@@ -11,6 +11,14 @@ To help with implementing these patterns, TornadoFX provides a tool called `View
 Say you have a given domain type `Person`. 
 
 ```kotlin
+class Person(name: String, title: String) {
+    var name by property(name)
+    fun nameProperty() = getProperty(Person::name)
+
+    var title by property(title)
+    fun titleProperty() = getProperty(Person::title)
+}
+```
 
 Consider a master detail view where you have a `TableView` displaying a list of people, and a `Form` where the currently selected user's information can be edited. Before we get into the ViewModel we will create a minimalistic version of this View without using the View Model.
 
