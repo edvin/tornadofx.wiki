@@ -151,9 +151,15 @@ class PersonEditor : View() {
                         field("Title") {
                             textfield(model.title)
                         }
-                        button("Save") {
+                       button("Save") {
+                            disableProperty().bind(model.dirtyStateProperty().not())
                             setOnAction {
                                 save()
+                            }
+                        }
+                        button("Reset") {
+                            setOnAction {
+                                model.rollback()
                             }
                         }
                     }
