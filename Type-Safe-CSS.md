@@ -22,23 +22,23 @@ class Styles : Stylesheet() {
     }
 
     init {
-        s(wrapper) {
+        wrapper {
             padding = box(10.px)
             spacing = 10.px
         }
 
-        s(label) {
+        label {
             fontSize = 56.px
             padding = box(5.px, 10.px)
             maxWidth = infinity
 
-            +s(bob, alice) {
-                borderColor = box(dangerColor)
-                borderStyle = BorderStrokeStyle(StrokeType.INSIDE, StrokeLineJoin.MITER, StrokeLineCap.BUTT, 10.0, 0.0, listOf(25.0, 5.0))
-                borderWidth = box(5.px)
+            add(bob, alice) {
+                borderColor += box(dangerColor)
+                borderStyle += BorderStrokeStyle(StrokeType.INSIDE, StrokeLineJoin.MITER, StrokeLineCap.BUTT, 10.0, 0.0, listOf(25.0, 5.0))
+                borderWidth += box(5.px)
 
-                +s(hover) {
-                    backgroundColor = hoverColor
+                add(hover) {
+                    backgroundColor += hoverColor
                 }
             }
         }
@@ -97,21 +97,21 @@ The other functions `removeClass()` and `hasClass()` do just that. `removeClass(
 Just like normal CSS, attributes will cascade down and be added or overridden as defined by specific scope. For example, we can override `alice` to use a blue box color on hover and underline the text.
 
 ```kotlin
-+s(bob, alice) {
-                borderColor = box(dangerColor)
-                borderStyle = BorderStrokeStyle(StrokeType.INSIDE, StrokeLineJoin.MITER, StrokeLineCap.BUTT, 10.0, 0.0, listOf(25.0, 5.0))
-                borderWidth = box(5.px)
+add(bob, alice) {
+    borderColor += box(dangerColor)
+    borderStyle += BorderStrokeStyle(StrokeType.INSIDE, StrokeLineJoin.MITER, StrokeLineCap.BUTT, 10.0, 0.0, listOf(25.0, 5.0))
+    borderWidth += box(5.px)
 
-                +s(hover) {
-                    backgroundColor = hoverColor
-                }
-            }
-            +s(alice) {
-                +s(hover) {
-                    underline = true
-                    borderColor = box(c("blue"))
-                }
-            }
+    add(hover) {
+        backgroundColor += hoverColor
+    }
+}
+add(alice) {
+    add(hover) {
+        underline = true
+        borderColor += box(c("blue"))
+    }
+}
 ```
 
 *RENDERED UI:*
@@ -141,10 +141,10 @@ As you may have noticed above, colors are defined in the companion object of you
 
 ### Dimensions
 
-All measurements are type safe as well using units. (There is support for linear units (px, %, mm, pt, em, infinity, etc.), angular units (deg, rad, grad, and turn), and temporal units (s, ms)). Simply call the wanted unit on any number to convert it to the internal representation:
+All measurements are type safe as well using units. (There is support for linear units (px, %, mm, pt, em, infinity, etc.) and angular units (deg, rad, grad, and turn)). Simply call the wanted unit on any number to convert it to the internal representation:
 
 ```kotlin
-s(label) {
+label {
     minWidth = 100.px    
 }
 ```
@@ -167,8 +167,8 @@ A mixin defines common properties that can be applied to multiple selectors. Let
 
 ```kotlin
 val flat = mixin {
-    backgroundInsets = box(0.px)
-    borderColor = box(Color.DARKGRAY)
+    backgroundInsets += box(0.px)
+    borderColor += box(Color.DARKGRAY)
 }
 
 s(button, textInput) {
@@ -176,20 +176,20 @@ s(button, textInput) {
     fontWeight = FontWeight.BOLD
 }
 
-s(passwordField) {
+passwordField {
     +flat
     backgroundColor = Color.RED
 }
 ```
 
-### Modifier selections (`+s`)
+### Modifier selections (`add()`)
 
-Similar to `&` in *SCSS*, TornadoFX stylesheets supports modifier selections by appending `+` to the selector statement.
+Similar to `&` in *SCSS*, TornadoFX stylesheets supports modifier selections by wrapping the selection statement with a call to the `add()` function.
 
 ```kotlin
 s(button, label) {
     textFill = Color.GREEN
-    +s(hover) {
+    add(hover) {
         fontWeight = FontWeight.BOLD
     }
 }
@@ -239,8 +239,8 @@ class DangerButtonStyles : Stylesheet() {
     }
 
     init {
-        select(dangerButton) {
-            backgroundInsets = box(0.px)
+        dangerButton {
+            backgroundInsets += box(0.px)
             fontWeight = FontWeight.BOLD
             fontSize = 20.px
             padding = box(10.px)
