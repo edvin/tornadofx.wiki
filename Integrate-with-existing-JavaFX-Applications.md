@@ -4,7 +4,7 @@
 
 TornadoFX can happily coexist with an existing Application written in either Kotlin or Java. This enables a gradual migration instead of performing a complete rewrite before you can benefit from TornadoFX in your apps. Feel free to skip this section if it doesn't apply to you.
 
-**Note**: This feature becomes available in the upcoming 1.4.3 Release
+**Note**: This feature is available as of version 1.4.3
 
 To make TornadoFX aware of your application, perform a call to `registerApplication` in your `Application` class `start()` method:
 
