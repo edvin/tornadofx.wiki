@@ -8,6 +8,10 @@ To help with implementing these patterns, TornadoFX provides a tool called `View
 
 ## A typical use case
 
+Say you have a given domain type `Person`. 
+
+```kotlin
+
 Consider a master detail view where you have a `TableView` displaying a list of people, and a `Form` where the currently selected user's information can be edited. Before we get into the ViewModel we will create a minimalistic version of this View without using the View Model.
 
 ![](http://i.imgur.com/KDWkFBy.png)
