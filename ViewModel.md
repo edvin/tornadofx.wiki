@@ -11,7 +11,7 @@ To help with implementing these patterns, TornadoFX provides a tool called `View
 Say you have a given domain type `Person`. 
 
 ```kotlin
-class Person(name: String, title: String) {
+class Person(name: String? = null, title: String? = null) {
     var name by property(name)
     fun nameProperty() = getProperty(Person::name)
 
