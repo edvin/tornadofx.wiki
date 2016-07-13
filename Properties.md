@@ -36,6 +36,15 @@ fun fooProperty() = getProperty(ClassName::foo)
 
 This last version requires generics, so it might not be suited for mobile applications due to performance concerns. `ClassName` above is a reference to the class where there property is defined.
 
+Properties also support delegation, so there is an alternative, simpler syntax to creating them with associated value accessors.
+
+```kotlin
+val fooProperty = SimpleStringProperty()  // Or any other Property
+val foo by fooProperty
+```
+
+This method does have some downsides though. There is no longer a `fooProperty()` function, so code like `column("Foo", Foo::fooProperty)` no longer work.
+
 ## Single Assign Property
 
 It is not uncommon to want to save Nodes to properties in a given `View` declaration, especially when you are using [Type Safe Builders](https://github.com/edvin/tornadofx/wiki/Type-Safe-Builders). This way you have access to the Nodes later to manipulate them, such as turning them into [RxJava Observables](https://github.com/ReactiveX/RxJavaFX) or [ReactFX EventStreams](https://github.com/TomasMikula/ReactFX).
