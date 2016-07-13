@@ -40,7 +40,7 @@ Properties can also be delegated to directly, so there is an alternative, simple
 
 ```kotlin
 val fooProperty = SimpleStringProperty()  // Or any other Property
-val foo by fooProperty
+var foo by fooProperty
 ```
 
 This method does have some downsides though. There is no longer a `fooProperty()` function, so code like `column("Foo", Foo::fooProperty)` no longer work.
