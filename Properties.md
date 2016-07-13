@@ -36,7 +36,7 @@ fun fooProperty() = getProperty(ClassName::foo)
 
 This last version requires generics, so it might not be suited for mobile applications due to performance concerns. `ClassName` above is a reference to the class where there property is defined.
 
-Properties also support delegation, so there is an alternative, simpler syntax to creating them with associated value accessors.
+Properties can also be delegated to directly, so there is an alternative, simpler syntax to creating them with associated value accessors.
 
 ```kotlin
 val fooProperty = SimpleStringProperty()  // Or any other Property
