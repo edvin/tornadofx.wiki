@@ -32,7 +32,7 @@ val fooProperty = SimpleStringProperty()  // Or any other Property
 var foo by fooProperty
 ```
 
-The alternative version exposes the property as a field member instead of via a function. If you want to expose the property as a function instead, you make the property private and add the function:
+The alternative version exposes the property as a field member instead of a function. If you like the above syntax but want to keep the function, you can make the property private and add the function like this:
 
 ```kotlin
 private val fooProperty = SimpleStringProperty()
@@ -40,7 +40,7 @@ fun fooProperty() = fooProperty
 var foo by fooProperty
 ```
 
-These are all a matter of taste, you can use whatever version looks best to you.
+These options are all a matter of taste, you can use whatever version looks best to you.
 
 ## Single Assign Property
 
