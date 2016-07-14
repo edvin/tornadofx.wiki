@@ -25,14 +25,14 @@ fun fooProperty() = getProperty(ClassName::foo)
 ```
 > A delegate that wraps the generated property to create getters and setters and a method that extracts the property from the delegate.
 
-Alternatively, you can opt for a version with less noisy code:
+If you don't care about exposing the property in a function (as JavaFX properties commonly are) you can write it like this:
 
 ```kotlin
 val fooProperty = SimpleStringProperty()  // Or any other Property
 var foo by fooProperty
 ```
 
-The alternative version esposes the property as a field member instead of via a function. If you want to expose the property as a function instead, you make the property private and add the function:
+The alternative version exposes the property as a field member instead of via a function. If you want to expose the property as a function instead, you make the property private and add the function:
 
 ```kotlin
 private val fooProperty = SimpleStringProperty()
