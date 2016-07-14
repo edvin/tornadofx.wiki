@@ -17,16 +17,7 @@ var foo: T
 ```
 > A private property called `foo` with a method exposes the property and getters and setters for the value
 
-TornadoFX improves upon this structure in several ways to reduce boiler plate code. First, you can use a property delegate to create the getter and setter:
-
-```kotlin
-private val fooProperty = SimpleObjectProperty<String>()
-fun fooProperty() = fooProperty
-var foo = property(fooProperty)
-```
-> A private property with a method exposes the property and automatic generation of getters and setters
-
-By using the property delegate, the code is smaller and easier to read. However, there is an even shorter version available:
+TornadoFX improves upon this structure in several ways to reduce boiler plate code. The first alternative looks like this:
 
 ```kotlin
 var foo by property<String>()
@@ -34,16 +25,22 @@ fun fooProperty() = getProperty(ClassName::foo)
 ```
 > A delegate that wraps the generated property to create getters and setters and a method that extracts the property from the delegate.
 
-This last version requires generics, so it might not be suited for mobile applications due to performance concerns. `ClassName` above is a reference to the class where there property is defined.
-
-Properties can also be delegated to directly, so there is an alternative, simpler syntax to creating them with associated value accessors.
+Alternatively, you can opt for a version with less noisy code:
 
 ```kotlin
 val fooProperty = SimpleStringProperty()  // Or any other Property
 var foo by fooProperty
 ```
 
-This method does have some downsides though. There is no longer a `fooProperty()` function, so code like `column("Foo", Foo::fooProperty)` no longer work.
+The alternative version esposes the property as a field member instead of via a function. If you want to expose the property as a function instead, you make the property private and add the function:
+
+```kotlin
+private val fooProperty = SimpleStringProperty()
+fun fooProperty() = fooProperty
+var foo by fooProperty
+```
+
+These are all a matter of taste, you can use whatever version looks best to you.
 
 ## Single Assign Property
 
