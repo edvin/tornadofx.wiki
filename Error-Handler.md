@@ -15,6 +15,6 @@ class MyApp : App() {
 }
 ``` 
 
-[[https://github.com/edvin/tornadofx/blob/master/src/docs/img/errorhandler.png|alt=Default Error Handler]]
+![](http://i.imgur.com/c4h1B2H.png)
 
 Next: Create your first Tornado FX application. [Report any issues](https://github.com/edvin/tornadofx/issues). Have fun!
