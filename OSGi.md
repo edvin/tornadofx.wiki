@@ -23,6 +23,16 @@ JSON | 1.0.4 | [jar](http://repo1.maven.org/maven2/org/glassfish/javax.json/1.0.
 
 `**` This links to the Apache Felix implementation of the OSGi Config Admin interface. Feel free to use the implementation from your OSGi container instead.
 
+## Dynamic TornadoFX
+
+When the TornadoFX bundle is loaded into an OSGi container, it starts listening for other bundles that provides services to TornadoFX. These services can be any of the following type:
+
+### TornadoFX Dynamic Application
+
+
+### TornadoFX Dynamic Stylesheet
+
+### TornadoFX Dynamic View
 
 Next: [[i18n]]
 
