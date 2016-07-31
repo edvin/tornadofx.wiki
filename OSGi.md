@@ -69,7 +69,7 @@ Whenever this bundle is loaded, every active View will have this stylesheet appl
 
 A very cool aspect of OSGi is the ability to have UI elements pop up when they become available. A typical use case could be a "dashboard" application. The base application bundle contains a View that can hold other Views, and tells the TornadoFX OSGi Runtime that it would like to automatically embed Views if they meet certain criteria.
 
-This is a simple View that contains a VBox. It tells the TornadoFX OSGi Runtime that it would like to have other Views embedded into it if they are tagged with the discriminator **dashboard**:
+This is a View that contains a VBox. It tells the TornadoFX OSGi Runtime that it would like to have other Views embedded into it if they are tagged with the discriminator **dashboard**:
 
 ```kotlin
 class Dashboard : View() {
@@ -82,6 +82,33 @@ class Dashboard : View() {
 }
 ```
 
+If the `addViewsWhen` function returns true, the View is added to the `VBox`. To offer up Views to this Dashboard, another bundle would declare that it wants to export it's View by setting the `dashboard` discriminator:
+
+```kotlin
+class Activator : BundleActivator {
+    override fun start(context: BundleContext) {
+        context.registerView(MusicPlayer::class, "dashboard")
+    }
+
+    override fun stop(context: BundleContext) {
+    }
+}
+```
+
+The `addViewsWhen` function is smart enough to inspect the `VBox` and find out how to add the child View it was presented. It can also figure out that if you call the function on a `TabPane` it would create a new `Tab` and set the title to the child View title etc. If you would like to do something custom with the presented Views, you can return `false` from the function so that the child View will not be added automatically and then do whatever you want with it. Even though the Tab example is supported out of the box, you could do it explicitly like this:
+
+```kotlin
+tabPane.addViewsWhen { 
+    if (it.discriminator == "dashboard") {
+        val view = it.getView()
+        tabPane.tab(view.title, view.root)
+    }
+    false
+}
+```
+> Manually handling of dynamic Views
+
+Currently this is the extent of the specialised support for OSGi in the TornadoFX framework. As always, TornadoFX doesn't obstruct you from doing everything manually, but provides some convenient and elegant patterns to help you smoothly integrate OSGi into your applications.
 
 Next: [[i18n]]
 
