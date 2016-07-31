@@ -108,6 +108,10 @@ tabPane.addViewsWhen {
 ```
 > Manual handling of dynamic Views
 
+## Create your first OSGi bundle
+
+A good starting point is the `tornadofx-maven-osgi-project` template in the TornadoFX IntelliJ IDEA plugin. This contains everything you need to automatically build OSGi bundles from your sources. The OSGI IDEA plugin makes it very easy to setup and run an OSGi container directly from the IDE. A link to a screencast showing how to do this will be posted here shortly.
+
 Currently this is the extent of the specialised support for OSGi in the TornadoFX framework. As always, TornadoFX doesn't obstruct you from doing everything manually, but provides some convenient and elegant patterns to help you smoothly integrate OSGi into your applications.
 
 Next: [[i18n]]
