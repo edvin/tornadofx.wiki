@@ -22,6 +22,7 @@ These pages aim to tell you all you need to know to be productive with Tornado F
 * [[REST Client]] - Communicate with an HTTP Endpoint
 * [[Layout Debugger]] - Debug your layouts in-vm
 * [[Charts]] - Charts
-* [[i18n]] - Internationalization support
+* [[OSGi]] - OSGi Support
+* [[i18n]] - Internationalization Support
 * [[Utilities]] - Helpers and utilities
 * [[Error Handler]] - Error reporting UI
