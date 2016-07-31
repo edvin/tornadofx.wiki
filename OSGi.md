@@ -23,14 +23,47 @@ JSON | 1.0.4 | [jar](http://repo1.maven.org/maven2/org/glassfish/javax.json/1.0.
 
 `**` This links to the Apache Felix implementation of the OSGi Config Admin interface. Feel free to use the implementation from your OSGi container instead.
 
+## Prerequisite knowledge
+
+You should be familiar with the basics of OSGi before you continue. To get a quick overview of OSGi technology you can check out the [tutorials](http://enroute.osgi.org/book/150-tutorials.html) on the [OSGi Alliance website](https://www.osgi.org/). The [Apache Felix tutorials](http://felix.apache.org/documentation/tutorials-examples-and-presentations/apache-felix-osgi-tutorial.html) are also a good reference for basic OSGi patterns.
+
 ## Dynamic TornadoFX
 
 When the TornadoFX bundle is loaded into an OSGi container, it starts listening for other bundles that provides services to TornadoFX. These services can be any of the following type:
 
 ### TornadoFX Dynamic Application
 
+You can tell the TornadoFX OSGi Runtime to automatically start your application when it is loaded. This is done by registering your application in your bundle `Activator`:
+
+```kotlin
+class Activator : BundleActivator {
+    override fun start(context: BundleContext) {
+        context.registerApplication(MyApp::class)
+    }
+
+    override fun stop(context: BundleContext) {
+    }
+}
+```
+
+Provided that the TornadoFX bundle is available in your container, this is enough to start your application automatically. You can also stop and start it, something that is normally not possible in a JavaFX environment. This is possible because TornadoFX creates a `ProxyApplication` that forwards requests to the application provided by your bundle. You can even unload one application and load another without stopping the JVM.
 
 ### TornadoFX Dynamic Stylesheet
+
+You can provide type safe stylesheets to other TornadoFX bundles by registering them in the `Activator`:
+
+```kotlin
+class Activator : BundleActivator {
+    override fun start(context: BundleContext) {
+        context.registerStylesheet(Styles::class)
+    }
+
+    override fun stop(context: BundleContext) {
+    }
+}
+```
+
+Whenever this bundle is loaded, every active View will have this stylesheet applied. When the bundle is unloaded, the stylesheets are automatically removed.
 
 ### TornadoFX Dynamic View
 
