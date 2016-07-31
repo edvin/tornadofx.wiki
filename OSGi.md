@@ -106,7 +106,7 @@ tabPane.addViewsWhen {
     false
 }
 ```
-> Manually handling of dynamic Views
+> Manual handling of dynamic Views
 
 Currently this is the extent of the specialised support for OSGi in the TornadoFX framework. As always, TornadoFX doesn't obstruct you from doing everything manually, but provides some convenient and elegant patterns to help you smoothly integrate OSGi into your applications.
 
