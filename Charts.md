@@ -74,4 +74,4 @@ val fruits = mapOf(
 piechart(title) { data(fruits) }
 ```
 
-Next: [[i18n]]
+Next: [[OSGi]]
