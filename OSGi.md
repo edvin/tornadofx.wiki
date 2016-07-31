@@ -63,7 +63,7 @@ class Activator : BundleActivator {
 }
 ```
 
-Whenever this bundle is loaded, every active View will have this stylesheet applied. When the bundle is unloaded, the stylesheets are automatically removed.
+Whenever this bundle is loaded, every active View will have this stylesheet applied. When the bundle is unloaded, the stylesheet is automatically removed. If you want to provide multiple stylesheets based on the same style classes, it is a good idea to create one bundle that exports the `cssclass` definitions, so that your Views can reference these styles, and the stylesheet bundles can create selectors based on them.
 
 ### TornadoFX Dynamic View
 
