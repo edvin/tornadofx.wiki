@@ -10,6 +10,7 @@ To run TornadoFX in an OSGi container, you need to load the following bundles. U
 
 Artifact | Version | Binary
 --- | --- | ---
+JavaFX 8 OSGi Support | 8.0 | [jar](http://repo1.maven.org/maven2/no/tornado/javafx-osgi/8.0/javafx-osgi-8.0.jar)
 TornadoFX | 1.5.3 | [jar](http://repo1.maven.org/maven2/no/tornado/tornadofx/1.5.3/tornadofx-1.5.3.jar)
 Kotlin OSGI Bundle* | 1.0.3 | [jar](http://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-osgi-bundle/1.0.3/kotlin-osgi-bundle-1.0.3.jar)
 Configuration Admin** | 1.8.10 | [jar](http://www-eu.apache.org/dist//felix/org.apache.felix.configadmin-1.8.10.jar)
