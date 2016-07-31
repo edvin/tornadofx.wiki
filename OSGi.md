@@ -118,5 +118,7 @@ Currently this is the extent of the specialised support for OSGi in the TornadoF
 
 TornadoFX has a built in OSGi console from which you can inspect the installed bundles and change their state. You can bring up the console with `Alt-Meta-O` or configure another shortcut by setting `FX.osgiConsoleShortcut`.
 
+![](http://i.imgur.com/EQsK8gi.png)
+
 Next: [[i18n]]
 
