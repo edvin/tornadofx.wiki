@@ -114,5 +114,9 @@ A good starting point is the `tornadofx-maven-osgi-project` template in the Torn
 
 Currently this is the extent of the specialised support for OSGi in the TornadoFX framework. As always, TornadoFX doesn't obstruct you from doing everything manually, but provides some convenient and elegant patterns to help you smoothly integrate OSGi into your applications.
 
+## OSGi Console
+
+TornadoFX has a built in OSGi console from which you can inspect the installed bundles and change their state. You can bring up the console with `Alt-Meta-O` or configure another shortcut by setting `FX.osgiConsoleShortcut`.
+
 Next: [[i18n]]
 
