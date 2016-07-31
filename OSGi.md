@@ -67,5 +67,21 @@ Whenever this bundle is loaded, every active View will have this stylesheet appl
 
 ### TornadoFX Dynamic View
 
+A very cool aspect of OSGi is the ability to have UI elements pop up when they become available. A typical use case could be a "dashboard" application. The base application bundle contains a View that can hold other Views, and tells the TornadoFX OSGi Runtime that it would like to automatically embed Views if they meet certain criteria.
+
+This is a simple View that contains a VBox. It tells the TornadoFX OSGi Runtime that it would like to have other Views embedded into it if they are tagged with the discriminator **dashboard**:
+
+```kotlin
+class Dashboard : View() {
+    override val root = VBox()
+
+    init {
+        title = "Dashboard Application"
+        addViewsWhen { it.discriminator == "dashboard" }
+    }
+}
+```
+
+
 Next: [[i18n]]
 
