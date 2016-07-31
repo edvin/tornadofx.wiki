@@ -18,9 +18,9 @@ Apache HTTP-Client | 4.5.2 | [jar](http://repo1.maven.org/maven2/org/apache/http
 Apache HTTP-Core | 4.4.5 | [jar](http://repo1.maven.org/maven2/org/apache/httpcomponents/httpcore-osgi/4.4.5/httpcore-osgi-4.4.5.jar)
 JSON | 1.0.4 | [jar](http://repo1.maven.org/maven2/org/glassfish/javax.json/1.0.4/javax.json-1.0.4.jar)
 
-* The Kotlin OSGi bundle contains special versions of `kotlin-stdlib` and `kotlin-reflect` with the required OSGi manifest information.
+`*` The Kotlin OSGi bundle contains special versions of `kotlin-stdlib` and `kotlin-reflect` with the required OSGi manifest information.
 
-** This links to the Apache Felix implementation of the OSGi Config Admin interface. Feel free to use the implementation from your OSGi container instead.
+`**` This links to the Apache Felix implementation of the OSGi Config Admin interface. Feel free to use the implementation from your OSGi container instead.
 
 
 Next: [[i18n]]
