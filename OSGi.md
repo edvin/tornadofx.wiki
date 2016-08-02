@@ -23,7 +23,7 @@ JSON | 1.0.4 | [jar](http://repo1.maven.org/maven2/org/glassfish/javax.json/1.0.
 
 `*` The Kotlin OSGi bundle contains special versions of `kotlin-stdlib` and `kotlin-reflect` with the required OSGi manifest information.
 
-`**` This links to the [Apache Felix](http://felix.apache.org) implementation of the OSGi Config Admin interface. Feel free to use the implementation from your OSGi container instead.
+`**` This links to the [Apache Felix](http://felix.apache.org) implementation of the OSGi Config Admin interface. Feel free to use the implementation from your OSGi container instead. Some containers, like Apache Karaf, already has the Config Admin bundle loaded, so you won't need it there.
 
 ## Prerequisite knowledge
 
