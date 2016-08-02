@@ -8,6 +8,8 @@ Creating highly modular and dynamic applications on the JVM is made possible by 
 
 To run TornadoFX in an OSGi container, you need to load the following bundles. Usually this is a matter of dumping these jars into the `bundle` directory. Note that any jar that is to be used in an OSGi container needs to be "OSGi enabled". This means adding some OSGi specific entries the `META-INF/MANIFEST.MF` file. Alle the resources below are OSGi enabled, including the `TornadoFX` jar.
 
+Click [here](http://tornadofx.tornado.no/felix-tornadofx-5.4.0.zip) to download a distribution with all the required bundles already installed into Apache Felix 5.4.0.
+
 Artifact | Version | Binary
 --- | --- | ---
 JavaFX 8 OSGi Support | 8.0 | [jar](http://repo1.maven.org/maven2/no/tornado/javafx-osgi/8.0/javafx-osgi-8.0.jar)
