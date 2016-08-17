@@ -249,4 +249,26 @@ class DangerButtonStyles : Stylesheet() {
 }
 ```
 
+## Inline styles
+
+You can even use type safe styles for inline style declarations. Here is an example of a `TableView` column being styled based on the input data:
+
+```kotlin
+tableview<Person> {
+    items = persons
+    column("ID", Person::idProperty)
+    column("Name", Person::nameProperty)
+    column("Birthday", Person::birthdayProperty)
+    column("Age", Person::ageProperty).cellFormat {
+        text = it.toString()
+        style {
+            if (it < 18) {
+                backgroundColor += c("#8b0000")
+                textFill = Color.WHITE
+            }
+        }
+    }
+}
+```
+ 
 Next: [[Async Task Execution]]
