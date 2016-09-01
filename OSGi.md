@@ -48,6 +48,16 @@ class Activator : BundleActivator {
 }
 ```
 
+If you prefer OSGi declarative services instead, this will have the same effect provided that you have the OSGi DS
+bundle loaded:
+
+```kotlin
+@Component
+class AppRegistration : ApplicationProvider {
+    override val application = MyApp::class
+}
+```
+
 Provided that the TornadoFX bundle is available in your container, this is enough to start your application automatically. You can also stop and start it, something that is normally not possible in a JavaFX environment. This is possible because TornadoFX creates a `ProxyApplication` that forwards requests to the application provided by your bundle. You can even unload one application and load another without stopping the JVM.
 
 ### TornadoFX Dynamic Stylesheet
@@ -62,6 +72,15 @@ class Activator : BundleActivator {
 
     override fun stop(context: BundleContext) {
     }
+}
+```
+
+Using OSGi Declarative Services the registration looks like this:
+ 
+```kotlin
+@Component 
+class StyleRegistration : StylesheetProvider {
+    override val stylesheet = Styles::class
 }
 ```
 
@@ -94,6 +113,16 @@ class Activator : BundleActivator {
 
     override fun stop(context: BundleContext) {
     }
+}
+```
+
+Again, the OSGi Declarative Services way of exporting the View would look like this:
+
+```kotlin
+@Component
+class MusicPlayerRegistration : ViewProvider {
+    override val discriminator = "dashboard"
+    override fun getView() = find(MusicPlayer::class)
 }
 ```
 
