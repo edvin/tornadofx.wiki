@@ -149,4 +149,4 @@ button("Update from POJO") {
 }
 ```
 
-Next: [[Error Handler]]
+Next: [[TableView SmartResize]]
