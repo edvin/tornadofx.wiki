@@ -106,4 +106,22 @@ In fact, you can ask the TableView to ask the policy for you:
 tableView.requestResize()
 ```
 
+## Statically setting the content width
+
+In most cases you probably want to configure your column widths based on either the total available space or the content of the columns. In some cases you might want to configure a specific width, that that can be done with the `prefWidth` function:
+
+```kotlin
+column("Bed", Room::bed).prefWidth(200.0)
+```
+
+A column with a preferred width can be resized, so to make it non-resizable, use the `fixedWidth` function instead:
+
+```kotlin
+column("Bed", Room::bed).fixedWidth(200.0)
+```
+
+When you hard code the width of the columns you will most likely end up with some extra space. This space will be awarded to the right most resizable column, unless you specify `remainingWidth()` for one or more column. In that case, these columns will divide the extra space between them.
+
+In the case where not all columns can be afforded their preferred width, all resizable columns must give away some of their space, but the SmartResize Policy makes sure that the column with the biggest reduction potential will give away it's space first. The reduction potential is the difference between the current width of the column and it's defined minimum width.
+
 Next: [[Error Handler]]
