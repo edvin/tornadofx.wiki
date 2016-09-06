@@ -25,4 +25,5 @@ These pages aim to tell you all you need to know to be productive with Tornado F
 * [[OSGi]] - OSGi Support
 * [[i18n]] - Internationalization Support
 * [[Utilities]] - Helpers and utilities
+* [[TableView SmartResize]] - TableView SmartResize Policy
 * [[Error Handler]] - Error reporting UI
