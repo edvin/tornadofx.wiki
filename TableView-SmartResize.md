@@ -63,10 +63,47 @@ Trying to decrease the **Bed** column either by explicitly expanding the **Type*
 column("#", Room::id).contentWidth(useAsMin = true, useAsMax = true)
 ```
 
+The rest of the examples will probably not benefit the user of our example view, but we still have more configuration options to cover, so let's try to make the **Number** column 25% of the total table width:
 
+```kotlin
+column("Number", Room::number).pctWidth(25.0)
+```
 
+When you resize the tableview, the **Number** column will gradually expand to keep up with our 25% width requirement, while the **Type** column gets the remaining extra space.
 
+![](http://i.imgur.com/NP04XNd.png)
 
-- Reevaluate resize rules after adding content via `SmartResize.POLICY.requestXXX`
+An alternative approach to percentage width is to specify a weight. This time we add weights to both **Number** and **Type**:
+
+```kotlin
+column("Number", Room::number).weigthedWidth(1.0)
+column("Type", Room::type).weigthedWidth(3.0)
+```
+
+The two weighted columns share the remaining space after the other columns have received their fair share, and since the **Type** column has a weight that is three times bigger than the **Number** column, it's size will be three times bigger as well, and this will be reevaluated as the tableview itself is resized.
+
+![](http://i.imgur.com/lm47oxU.png)
+
+This setting will make sure we keep the mentioned ratio between the two columns, but it might become problematic if the Table View is resized to be very small. The the **Number** column would not have space to show all of it's content, so we guard against that by specifying that it should never grow below the space it needs to show it's content, plus some padding, for good measure:
+
+```kotlin
+column("Number", Room::number).weigthedWidth(1.0, minContentWidth = true, padding = 10.0)
+```
+
+This makes sure our table behaves nicely also under constrained width conditions.
+
+## Dynamic content resizing
+
+Since some of the resizing modes are based on the actual content of the columns, they might need to be reevaluated even when the table or it's columns aren't resized. For example, if you add or remove content items from the backing list, the required content measurements might need to be updated. For this you can call the `requestResize` function after you have manipulated the items:
+
+```kotlin
+SmartResize.POLICY.requestResize(tableView)
+```
+
+In fact, you can ask the TableView to ask the policy for you:
+
+```kotlin
+tableView.requestResize()
+```
 
 Next: [[Error Handler]]
