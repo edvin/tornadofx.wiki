@@ -37,7 +37,7 @@ column("Type", Room::type).remainingWidth()
 
 The result is show below:
 
-![](http://i.imgur.com/chugPrR.png)
+![](http://i.imgur.com/fHgkqnZ.png)
 
 Now it becomes apparent that the **Bed** column looks cramped, being pushed all the way to the left. We configure it to keep it's desired width based on the content plus 50 pixels padding:
 
