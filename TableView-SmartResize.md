@@ -21,6 +21,10 @@ tableview(rooms) {
 }
 ```
 
+Here is a picture of the table with the SmartResize policy activated:
+
+![](http://i.imgur.com/GGg90RJ.png)
+
 For the wast majority of use cases, this is all you need to do. The default settings will try to give each column the space it needs based on it's content and give the remaining width to the last column. When you resize a column by dragging the divider between column headers, only the column immediately to the right will be affected, to avoid pushing the columns to the right outside the viewport of the TableView.
 
 While this often presents a pleasant default, there is a lot more we can do to improve user experience. Each column can be customized with individual resize properties, which we will look at next.
