@@ -51,6 +51,21 @@ The result is a much more pleasant visual impression:
 
 These things might not seem like much, but it means a lot to people who are forced to stare at your software all day!
 
+If the user increases the width of the **Number** column, the **Type** column will gradually decrease in width, until it reaches it's default width of 10 pixels (JavaFX default). After that, the **Bed** column must start giving away it's space. We don't ever want the **Bed** column to be smaller that what we configured, so we tell it to use it's content based width plus the padding we added as it's minimal width:
+
+```kotlin
+column("Bed", Room:bed").contentWidth(padding = 50.0, useAsMin = true)
+```
+
+Trying to decrease the **Bed** column either by explicitly expanding the **Type** column or implicitly by expanding the **Number** column will simply be denied by the resize policy. It is worth noting that there is also a `useAsMax` choice for the `contentWidth` resize type. This would effectively result in a hard coded, unresizable column, based on the required content width plus any configured padding. That would be a good way to go for the **#** column:
+
+```kotlin
+column("#", Room::id).contentWidth(useAsMin = true, useAsMax = true)
+```
+
+
+
+
 
 - Reevaluate resize rules after adding content via `SmartResize.POLICY.requestXXX`
 
