@@ -8,10 +8,17 @@ The `SmartResize.POLICY` tries to bridge this gap by providing sensible defaults
 
 ## Usage
 
-To apply the resize policy to a TableView we configure the `columnResizePolicy` of the table:
+To apply the resize policy to a TableView we configure the `columnResizePolicy` of the table. For this discussion we will use a list of hotel rooms. This is our initial table with the SmartResize Policy activated:
 
 ```kotlin
-tableView.columnResizePolicy = SmartResize.POLICY
+tableview(rooms) {
+    column("#", Room::id)
+    column("Number", Room::number)
+    column("Type", Room::type)
+    column("Bed", Room::bed)
+
+    columnResizePolicy = SmartResize.POLICY
+}
 ```
 
 For the wast majority of use cases, this is all you need to do. The default settings will try to give each column the space it needs based on it's content and give the remaining width to the last column. When you resize a column by dragging the divider between column headers, only the column immediately to the right will be affected, to avoid pushing the columns to the right outside the viewport of the TableView.
