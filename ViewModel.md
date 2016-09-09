@@ -231,6 +231,12 @@ We connect the `disableProperty` of the button with an observable `Boolean` prop
 
 There is also a plain `val` called `isDirty` which returns a `Boolean` representing the dirty state.
 
+If you need to dynamically react based on the dirty state of a specific property in the ViewModel you can get a hold of a `BooleanBinding` representing the dirty state of that field like this:
+
+```kotlin
+val nameDirtyProperty = model.dirtyStateFor(PersonModel::name)
+```
+
 ## Dirty Properties
 
 You can check if a specific property is dirty, meaning that it has been changed compared to the backing source object value.
