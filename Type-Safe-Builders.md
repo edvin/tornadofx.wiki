@@ -8,7 +8,7 @@ There are builders for complex `Node` components as well, like `TableView`.
 
 Builders also support automatic property binding for input type components like `TextField`, `ComboBox` etc.
 
-The full list of available functions can be seen in the [Builders.kt](https://github.com/edvin/tornadofx/blob/master/src/main/java/tornadofx/Builders.kt) source file. If you miss a feature, send us a [pull request](https://github.com/pulls), and we'll be happy to include it.
+The full list of available functions can be seen in the [sources](https://github.com/edvin/tornadofx/blob/master/src/main/java/tornadofx/), mainly in [ItemControls.kt](https://github.com/edvin/tornadofx/blob/master/src/main/java/tornadofx/ItemControls.kt), [Controls.kt](https://github.com/edvin/tornadofx/blob/master/src/main/java/tornadofx/Controls.kt) and [Layouts.kt](https://github.com/edvin/tornadofx/blob/master/src/main/java/tornadofx/Layouts.kt). If you miss a feature, send us a [pull request](https://github.com/pulls), and we'll be happy to include it.
 
 ###Example 1
 ####A VBox containing two HBox components
