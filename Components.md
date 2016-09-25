@@ -178,6 +178,30 @@ class LoginScreen : View() {
 }
 ```
 > A View that knows how to transfer state to the new instance when it is reloaded
+
+### Entering fullscreen
+
+To enter fullscreen you need to get a hold of the current `stage` and call `stage.isFullScreen = true`. The primary stage is the active stage unless you opened a modal window via `view.openModal()` or manually created a stage. The primary stage is available in the variable `FX.primaryStage`. To open the application in fullscreen on startup you should override `start` in your app class:
+
+```kotlin
+class MyApp : App(MyView::class) {
+    override fun start(stage: Stage) {
+        super.start(stage)
+        stage.isFullScreen = true
+    }
+}
+```
+
+In the following example we toggle fullscreen mode in a modal window via a button:
+ 
+```kotlin
+button("Toggle fullscreen") {
+    setOnAction {
+        with (modalStage) { isFullScreen = !isFullScreen }
+    }
+}
+```
+
 # Controllers
 
 Business logic is contained in a `Controller`. All controllers are singletons, and can be injected into both other controllers and views. 
