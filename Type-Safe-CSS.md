@@ -48,20 +48,19 @@ class Styles : Stylesheet() {
 
 ## Importing the stylesheet
 
-To use a particular stylesheet, import it in the `init` block of your app class. Optionally, tell TornadoFX to reload your stylesheet whenever the app gets focus, so you can make hot changes and recompile without restarting your app.
+To use a particular stylesheet, add it as the second parameter to the `App` constructor. Optionally, tell TornadoFX to reload your stylesheet whenever the app gets focus, so you can make hot changes and recompile without restarting your app.
 
 ```kotlin
-class MyApp : App() {
-    override val primaryView = MyView::class
-
+class MyApp : App(MyView::class, Styles::class) {
     init {
-        importStylesheet(Styles::class)
         reloadStylesheetsOnFocus()
     }
 }
 ```
 
-Note that if you use the reload function, you can add `println(this)` to the bottom of your stylesheet you output the rendered stylesheet every time it changes. You'll notice that `camelCased` selectors are converted to `camel-cased` names.
+Note that if you use the reload function, you can add `println(this)` to the bottom of your stylesheet you output the rendered stylesheet every time it changes. You'll notice that `camelCased` selectors are converted to `camel-cased` names. Stylesheets added this way will be applied to the primary scene as well as all scenes opened via the `openModal` function.
+
+It is also possible to import a stylesheet manually using the `importStylesheet(Styles::class)` function, but it is seldom needed.
 
 ### Applying style classes to components
 
@@ -71,18 +70,14 @@ To add a class to a node, you first define the class in your stylesheet (see abo
 
 ```kotlin
 class MyView: View() {
-    override val root = VBox()
+    override val root = vbox {
+        addClass(Styles.wrapper)
 
-    init {
-        with(root) {
-            addClass(Styles.wrapper)
-
-            label("Alice") {
-                addClass(Styles.alice)
-            }
-            label("Bob") {
-                addClass(Styles.bob)
-            }
+        label("Alice") {
+            addClass(Styles.alice)
+        }
+        label("Bob") {
+            addClass(Styles.bob)
         }
     }
 }
@@ -92,7 +87,7 @@ class MyView: View() {
 
 ![](http://i.imgur.com/LE4J3iF.png)
 
-The other functions `removeClass()` and `hasClass()` do just that. `removeClass()` removes a specified class from a `Node` and `hasClass()` returns a boolean indicating if a class is applied to that `Node`. The `toggleClass()` will add or remove that class based on a boolean condition. 
+The other functions `removeClass()` and `hasClass()` do just that. `removeClass()` removes a specified class from a `Node` and `hasClass()` returns a boolean indicating if a class is applied to that `Node`. The `toggleClass()` will add or remove that class based on a boolean condition. There is also a version of `toggleClass` that takes an observable boolean property as the second argument. This will make sure the class is only available on the class when the boolean observable is true.
 
 Just like normal CSS, attributes will cascade down and be added or overridden as defined by specific scope. For example, we can override `alice` to use a blue box color on hover and underline the text.
 
