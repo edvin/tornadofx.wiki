@@ -223,7 +223,7 @@ JavaFX has a mechanism for including a stylesheet only if a certain control is e
 ```kotlin
 class DangerButton : Button("Danger!") {
     init {
-        addClass(dangerButton)
+        addClass(DangerButtonStyles.dangerButton)
     }
     override fun getUserAgentStylesheet() = DangerButtonStyles().base64URL.toExternalForm()
 }
