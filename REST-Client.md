@@ -128,6 +128,14 @@ Rest.engineProvider = { rest -> HttpClientEngine(rest) }
 
 You can override the configured `engine` in a `Rest` instance at any time.
 
+## Proxy
+
+A proxy can be configured either by implementing an interceptor that augments each call, or, preferably once per Rest client instance:
+
+```kotlin
+rest.proxy = Proxy(Proxy.Type.HTTP, InetSocketAddress("127.0.0.1", 8080))
+```
+
 ## Sequence numbers
 
 If you do multiple http calls they will not be pooled and returned in the order you executed the calls. Any http request will return as soon as it is available. If you want to handle them in sequence, or even discard older results, you can use the `Response.seq` value which will contain a `Long` sequence number.
