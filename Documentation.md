@@ -27,3 +27,6 @@ These pages aim to tell you all you need to know to be productive with Tornado F
 * [[Utilities]] - Helpers and utilities
 * [[TableView SmartResize]] - TableView SmartResize Policy
 * [[Error Handler]] - Error reporting UI
+* [IDEA Plugin](https://edvin.gitbooks.io/tornadofx-guide/content/13.%20TornadoFX%20IDEA%20Plugin.html)
+* [Scopes](https://edvin.gitbooks.io/tornadofx-guide/content/14.%20Scopes.html)
+* [EventBus](https://edvin.gitbooks.io/tornadofx-guide/content/15.%20EventBus.html)
