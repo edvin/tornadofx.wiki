@@ -2,7 +2,7 @@
 
 # Easy access to application resources
 
-Lot's of JavaFX API's takes resources as an `URL` or the `toExternalForm` of an URL. To retrieve a resource url one would typically write something like:
+Lot's of JavaFX APIs takes resources as an `URL` or the `toExternalForm` of an URL. To retrieve a resource url one would typically write something like:
 
 ```kotlin
 val myAudioClip = AudioClip(MyView::class.java.getResource("mysound.wav").toExternalForm())
