@@ -32,12 +32,12 @@ class Styles : Stylesheet() {
             padding = box(5.px, 10.px)
             maxWidth = infinity
 
-            add(bob, alice) {
+            and(bob, alice) {
                 borderColor += box(dangerColor)
                 borderStyle += BorderStrokeStyle(StrokeType.INSIDE, StrokeLineJoin.MITER, StrokeLineCap.BUTT, 10.0, 0.0, listOf(25.0, 5.0))
                 borderWidth += box(5.px)
 
-                add(hover) {
+                and(hover) {
                     backgroundColor += hoverColor
                 }
             }
@@ -92,17 +92,17 @@ The other functions `removeClass()` and `hasClass()` do just that. `removeClass(
 Just like normal CSS, attributes will cascade down and be added or overridden as defined by specific scope. For example, we can override `alice` to use a blue box color on hover and underline the text.
 
 ```kotlin
-add(bob, alice) {
+and(bob, alice) {
     borderColor += box(dangerColor)
     borderStyle += BorderStrokeStyle(StrokeType.INSIDE, StrokeLineJoin.MITER, StrokeLineCap.BUTT, 10.0, 0.0, listOf(25.0, 5.0))
     borderWidth += box(5.px)
 
-    add(hover) {
+    and(hover) {
         backgroundColor += hoverColor
     }
 }
-add(alice) {
-    add(hover) {
+and(alice) {
+    and(hover) {
         underline = true
         borderColor += box(c("blue"))
     }
@@ -177,14 +177,14 @@ passwordField {
 }
 ```
 
-### Modifier selections (`add()`)
+### Modifier selections (`and()`)
 
-Similar to `&` in *SCSS*, TornadoFX stylesheets supports modifier selections by wrapping the selection statement with a call to the `add()` function.
+Similar to `&` in *SCSS*, TornadoFX stylesheets supports modifier selections by wrapping the selection statement with a call to the `and()` function.
 
 ```kotlin
 s(button, label) {
     textFill = Color.GREEN
-    add(hover) {
+    and(hover) {
         fontWeight = FontWeight.BOLD
     }
 }
