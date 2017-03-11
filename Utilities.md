@@ -45,6 +45,8 @@ textfield {
 
 You can easily update the filter predicate based on any arbitrary mutable property by way of the `filterWhen` function.
 
+You can force a refilter by calling the `refilter()` function.
+
 ## POJO Binding
 
 For two way/bidirectional binding, JavaFX requires you to use [JavaFX Properties](https://docs.oracle.com/javase/8/javafx/properties-binding-tutorial/binding.htm). However, when working with legacy code you might already have domain objects that follows the *POJO* standard, or you simply might not care about bidirectionality. 
