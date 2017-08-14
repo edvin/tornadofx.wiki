@@ -44,6 +44,35 @@ root.setCenter(fxView);
 
 The same mechanics can be used to access TornadoFX Controllers. For Fragments, simply instantiate them and put the root node where you like.
 
+### Bootstrapping TornadoFX from Swing
+
+You can even start a TornadoFX app inside your existing Swing applications!
+
+```kotlin
+public class SwingApp {
+    private static void createAndShowGUI() {
+        JFrame frame = new JFrame();
+        frame.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
+
+        JFXPanel wrapper = new JFXPanel();
+        frame.getContentPane().add(wrapper);
+        frame.pack();
+        frame.setVisible(true);
+
+        // Init TornadoFX Application
+        Platform.runLater(() -> {
+            Stage stage = new Stage();
+            MyApp app = new MyApp();
+            app.start(stage);
+        });
+    }
+
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(SwingApp::createAndShowGUI);
+    }
+}
+```
+
 ### Integrate with existing Dependency Injection frameworks
 
 You can access your existing beans exposed via any dependency injection framework by implementing a SAM class called `DIContainer` and registering it via `FX.setDicontainer()`. More information on the next page.
