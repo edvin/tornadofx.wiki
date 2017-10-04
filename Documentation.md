@@ -1,6 +1,6 @@
 > [Wiki](Home) ▸ **Documentation**
 
-While there is still a few pages left in the Wiki that hasn't been copied to the [guide](https://www.gitbook.com/book/edvin/tornadofx-guide/details), please consult the guide as your primary documentation resource for TornadoFX :)
+**Important:** While there are still a few pages left in the Wiki that hasn't been copied to the [guide](https://www.gitbook.com/book/edvin/tornadofx-guide/details), please consult the guide as your primary documentation resource for TornadoFX :)
 
 * [[Components]] - View, Fragment and Controller explained
 * [[FXML]] - Building user interfaces in FXML
