@@ -5,7 +5,6 @@
 * [[Components]] - View, Fragment and Controller explained
 * [[FXML]] - Building user interfaces in FXML
 * [[Application Startup]] - How to bootstrap your application
-* [[Integrate with existing JavaFX Applications]] - How to integrate with existing JavaFX applications
 * [[Dependency Injection]] - Find and inject your components
 * [[Config]] - Support for arbitrary per-component configuration settings
 * [[Resources]] - Easy access to application resources
