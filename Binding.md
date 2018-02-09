@@ -41,7 +41,7 @@ You no longer need to keep track of what property inside the control is represen
 val chosen = SimpleBooleanProperty()
 
 // Without binding support
-checkbox.selectedProperty().bindBidirectional(chose)
+checkbox.selectedProperty().bindBidirectional(chosen)
 
 // With binding support
 checkbox.bind(chosen)
