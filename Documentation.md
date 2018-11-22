@@ -3,7 +3,6 @@
 **Important:** While there are still a few pages left in the Wiki that hasn't been copied to the [guide](https://www.gitbook.com/book/edvin/tornadofx-guide/details), please consult the guide as your primary documentation resource for TornadoFX :)
 
 * [[Components]] - View, Fragment and Controller explained
-* [[FXML]] - Building user interfaces in FXML
 * [[Application Startup]] - How to bootstrap your application
 * [[Dependency Injection]] - Find and inject your components
 * [[Config]] - Support for arbitrary per-component configuration settings
